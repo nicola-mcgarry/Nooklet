@@ -1,0 +1,51 @@
+@page "/island-life"
+@rendermode InteractiveServer
+
+<PageHeader Title="Island Life" Subtitle="Expolore Villagers, Events and Gyriods." />
+
+<div class="page-tabs">
+    <button class="@GetTabClass("villagers")" @onclick='() => SetTab("villagers")'>
+        Villagers
+    </button>
+
+    <button class="@GetTabClass("events")" @onclick='() => SetTab("events")'>
+        Events
+    </button>
+
+    <button class="@GetTabClass("gyroids")" @onclick='() => SetTab("gyroids")'>
+        Gyroids
+    </button>
+</div>
+
+<section class="tab-content">
+    @switch (_activeTab)
+    {
+        case "villagers":
+            <Villagers />
+            break;
+
+        case "events":
+            <Events />
+            break;
+
+        case "gyroids":
+            <Gyroids />
+            break;
+    }
+</section>
+
+@code {
+    private string _activeTab = "villagers";
+
+    private void SetTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    private string GetTabClass(string tab)
+    {
+        return _activeTab == tab
+            ? "tab-button active"
+            : "tab-button";
+    }
+}

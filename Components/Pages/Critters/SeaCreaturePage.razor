@@ -1,0 +1,31 @@
+@page "/sea-creatures"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject CritterService CritterServices
+
+@if (_sea is null)
+{
+    <p>Loading sea creatures...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var sea in _sea)
+        {
+            <Card
+                Name="@sea.Name"
+                ImageUrl="@sea.ImageUrl"
+                Category="@sea.ShadowMovement"
+                ExtraInfo="@sea.ShadowSize" />
+        }
+    </div>
+}
+
+@code {
+    private List<SeaCreatures>? _sea;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _sea = await CritterServices.GetSeaCreaturesAsync();
+    }
+}

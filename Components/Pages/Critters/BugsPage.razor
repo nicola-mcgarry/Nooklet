@@ -1,0 +1,31 @@
+@page "/bugs"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject CritterService CritterServices
+
+@if (_bugs is null)
+{
+    <p>Loading bugs...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var bug in _bugs)
+        {
+            <Card
+                Name="@bug.Name"
+                ImageUrl="@bug.ImageUrl"
+                Category="@bug.Location"
+                ExtraInfo="@bug.Weather" />
+        }
+    </div>
+}
+
+@code {
+    private List<Bugs>? _bugs;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _bugs = await CritterServices.GetBugsAsync();
+    }
+}

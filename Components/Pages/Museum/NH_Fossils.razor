@@ -1,0 +1,31 @@
+@page "/fossils"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject MuseumService MuseumServices
+
+@if (_fossils is null)
+{
+    <p>Loading fossils...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var fossil in _fossils)
+        {
+            <Card
+                Name="@fossil.Name"
+                ImageUrl="@fossil.ImageUrl"
+                Category="@fossil.FossilGroup"
+                ExtraInfo="@fossil.Name" />
+        }
+    </div>
+}
+
+@code {
+    private List<Fossils>? _fossils;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _fossils = await MuseumServices.GetFossilsAsync();
+    }
+}

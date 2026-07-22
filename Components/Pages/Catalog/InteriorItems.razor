@@ -1,0 +1,32 @@
+@page "/interior-items"
+
+@using Nooklet.Models.Catalogue
+@using Nooklet.Services
+@inject CatalogueService CatalogueServices
+
+@if (_interior is null)
+{
+    <p>Loading interior...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (InteriorModel item in _interior)
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.ImageUrl"
+                Category="@item.Category"
+                ExtraInfo="@item.Category" />
+        }
+    </div>
+}
+
+@code {
+    private List<InteriorModel>? _interior;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _interior = await CatalogueServices.GetInteriorAsync();
+    }
+}

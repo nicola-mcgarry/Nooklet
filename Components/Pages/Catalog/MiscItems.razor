@@ -1,0 +1,35 @@
+@page "/misc-items"
+
+<PageHeader
+    Title="Miscellaneous Items"/>
+
+@using Nooklet.Models.Catalogue
+@using Nooklet.Services
+@inject CatalogueService CatalogueServices
+
+@if (_miscellaneous is null)
+{
+    <p>Loading catalogue...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (MiscModel item in _miscellaneous )
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.ImageUrl"
+                Category="@item.MaterialType"
+                ExtraInfo="@item.MaterialSeasonality" />
+        }
+    </div>
+}
+
+@code {
+    private List<MiscModel>? _miscellaneous ;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _miscellaneous  = await CatalogueServices.GetMiscAsync();
+    }
+}

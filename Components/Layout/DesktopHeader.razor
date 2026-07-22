@@ -1,0 +1,88 @@
+@namespace Nooklet.Components.Layout
+@using Nooklet.Models
+@using Nooklet.Services
+@inject SearchService SearchService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<div class="desktop-header container-fluid">
+    <div class="header-content">
+        <a href="/" class="logo-link">
+            <img src="/images/Nooklet-Logo.png" alt="ACNH Tracker" class="nooklet-logo" />
+        </a>
+        @* <div class="search-bar">
+            <input type="search" placeholder="Search Nooklet.." @bind="SearchTerm" @bind:event="oninput" />
+        </div> *@
+        <div class="search-wrapper">
+            <input type="search" placeholder="Search Nooklet..." @bind="SearchTerm" @bind:event="oninput" />
+
+            @if (_results.Count > 0)
+            {
+                <div class="search-results">
+                    @foreach (var result in _results)
+                    {
+                        <button type="button" class="search-result" @onclick="() => NavigateTo(result.Route)">
+                            <span>@result.Name</span>
+                            <small>@result.Category</small>
+                        </button>
+                    }
+
+                    <button type="button" class="more-results" @onclick="GoToAllResults">
+                        More results for “@_searchTerm”
+                    </button>
+                </div>
+            }
+        </div>
+        <a href="/" class="location-link">
+            <i class="bi bi-geo-alt header-icon"></i>
+        </a>
+        <a href="/" class="location-link">
+            <i class="bi bi-person header-icon"></i>
+        </a>
+        <a href="/" class="location-link">
+            <i class="bi bi-calendar header-icon"></i>
+        </a>
+    </div>
+</div>
+<nav class="nav-header">
+    <NavLink href="/critters" class="nav-link">Critters</NavLink>
+    <NavLink href="/museum" class="nav-link">Museum</NavLink>
+    <NavLink href="/catalog" class="nav-link">Catalogue</NavLink>
+    <NavLink href="/diy" class="nav-link">DIY</NavLink>
+    <NavLink href="/island-life" class="nav-link">Island Life</NavLink>
+</nav>
+
+@code {
+    private string _searchTerm = "";
+    
+    private List<SearchItem> _results = [];
+
+    private string SearchTerm
+    {
+        get => _searchTerm;
+        set
+        {
+            _searchTerm = value;
+            _results = SearchService.Search(value, 5);
+        }
+    }
+
+    private void NavigateTo(string route)
+    {
+        _searchTerm = "";
+        _results = [];
+
+        Navigation.NavigateTo(route);
+    }
+
+    private void GoToAllResults()
+    {
+        if (string.IsNullOrWhiteSpace(_searchTerm))
+        {
+            return;
+        }
+
+        Navigation.NavigateTo(
+            $"/search?q={Uri.EscapeDataString(_searchTerm)}");
+    }
+}

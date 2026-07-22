@@ -1,0 +1,111 @@
+:root {
+    --yellow-green: #8db329;
+    --grey-orange: #946e43;
+    --grey-brown: #8c5a2f;
+    --light-orange: #f7e5bc;
+    --light-yellow: #f6f4e7;
+    --light-grey: #f3f0e8;
+}
+
+html,
+body {
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-yellow);
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* Title Page Header componant */
+.ACNH-page-header {
+    padding: 40px 32px 24px;
+    align-items: center;
+}
+
+.ACNH-page-header h1 {
+    margin: 0;
+    color: #6b4a2b;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+.ACNH-page-header p {
+    margin: 8px 0 0;
+    color: #776d61;
+}
+
+/* Nav Button Componant*/
+.nav-button {
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 15px;
+    background: var(--grey-brown);
+    color: var(--light-orange);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.nav-button:hover {
+    opacity: 0.88;
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Card */
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 24px;
+    padding: 32px;
+}
+
+.page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 15px 32px 0px;
+
+}
+
+.tab-button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    background: var(--grey-brown);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+ 
+}
+
+.tab-button:hover {
+    opacity: 0.88;
+}
+
+.tab-button.active {
+    background: var(--yellow-green);
+}
+
+.tab-content {
+    margin-top: 48px;
+}
+
+/* icons */
+.header-icon {
+    font-size: 1.6rem;
+    color: var(--grey-brown);
+    line-height: 1;
+}
+

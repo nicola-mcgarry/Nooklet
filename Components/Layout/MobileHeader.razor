@@ -1,0 +1,106 @@
+@using Nooklet.Components.Layout
+@using Nooklet.Services
+@inject NavigationManager NavigationManager
+
+@rendermode InteractiveServer
+
+<header class="mobile-header">
+    <button class="menu-button"
+            type="button"
+            aria-label="Open navigation"
+            @onclick="OpenMenu">
+        ☰
+    </button>
+
+    <a href="/" class="mobile-logo-link">
+        <img class="mobile-logo"
+             src="/images/Nooklet-Logo.png"
+             alt="Animal Crossing Tracker" />
+    </a>
+</header>
+
+<div class="mobile-search">
+    <input type="search"
+           placeholder="Search Nooklet.." />
+</div>
+
+@if (_menuOpen)
+{
+    <div class="mobile-overlay"
+         @onclick="CloseMenu">
+    </div>
+
+    <aside class="mobile-drawer">
+        <div class="drawer-header">
+            <img class="drawer-logo"
+                 src="/images/Nooklet-Logo.png"
+                 alt="Animal Crossing Tracker" />
+
+            <button class="close-button"
+                    type="button"
+                    aria-label="Close navigation"
+                    @onclick="CloseMenu">
+                ×
+            </button>
+        </div>
+
+        <nav class="mobile-nav">
+            <NavLink href="/"
+                     Match="NavLinkMatch.All"
+                     @onclick="CloseMenu">
+                Home
+            </NavLink>
+
+            <NavLink href="/critters"
+                     @onclick="CloseMenu">
+                Critters
+            </NavLink>
+
+            <NavLink href="/museum"
+                     @onclick="CloseMenu">
+                Museum
+            </NavLink>
+
+            <NavLink href="/catalog"
+                     @onclick="CloseMenu">
+                Catalog
+            </NavLink>
+
+            <NavLink href="/diy"
+                     @onclick="CloseMenu">
+                DIY
+            </NavLink>
+
+            <NavLink href="/island-life"
+                     @onclick="CloseMenu">
+                Island Life
+            </NavLink>
+        </nav>
+
+        <div class="drawer-divider"></div>
+
+        <button class="hemisphere-option"
+                type="button">
+            Northern Hemisphere
+        </button>
+
+        <button class="hemisphere-option"
+                type="button">
+            Southern Hemisphere
+        </button>
+    </aside>
+}
+
+@code {
+    private bool _menuOpen;
+
+    private void OpenMenu()
+    {
+        _menuOpen = true;
+    }
+
+    private void CloseMenu()
+    {
+        _menuOpen = false;
+    }
+}

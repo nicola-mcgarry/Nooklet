@@ -1,0 +1,31 @@
+@page "/art-work"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject MuseumService MuseumServices
+
+@if (_art is null)
+{
+    <p>Loading art work...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (Art art in _art)
+        {
+            <Card
+                Name="@art.Name"
+                ImageUrl="@art.RealInfo?.ImageUrl"
+                Category="@art.ArtName"
+                ExtraInfo="@art.ArtType" />
+        }
+    </div>
+}
+
+@code {
+    private List<Art>? _art;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _art = await MuseumServices.GetArtWorkAsync();
+    }
+}

@@ -1,0 +1,52 @@
+@page "/museum"
+
+@rendermode InteractiveServer
+
+<PageHeader Title="Museum" />
+
+@* <div style="margin-left: 23px">
+    <NavLink href="/fossils" class="nav-button">Fossils</NavLink>
+    <NavLink href="/art-work" class="nav-button">Art Work</NavLink>
+</div> *@
+
+
+<div class="page-tabs">
+    <button class="@GetTabClass("fossils")"
+            @onclick='() => SetTab("fossils")'>
+        Fossils
+    </button>
+
+    <button class="@GetTabClass("art")"
+            @onclick='() => SetTab("art")'>
+        Art
+    </button>
+</div>
+
+<section class="tab-content">
+    @switch (_activeTab)
+    {
+        case "fossils":
+            <NH_Fossils />
+            break;
+
+        case "art":
+            <ArtWork />
+            break;
+    }
+</section>
+
+@code {
+    private string _activeTab = "fossils";
+
+    private void SetTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    private string GetTabClass(string tab)
+    {
+        return _activeTab == tab
+            ? "tab-button active"
+            : "tab-button";
+    }
+} 

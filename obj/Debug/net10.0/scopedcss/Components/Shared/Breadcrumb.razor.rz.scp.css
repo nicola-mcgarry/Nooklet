@@ -1,0 +1,26 @@
+* Breadcrumb */
+.breadcrumb[b-b11riijded] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 32px 0;
+    font-size: 0.95rem;
+}
+
+.breadcrumb[b-b11riijded]  a {
+    color: #7a5636;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.breadcrumb[b-b11riijded]  a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb-separator[b-b11riijded] {
+    color: #9b9387;
+}
+
+.breadcrumb [aria-current="page"][b-b11riijded] {
+    color: #776d61;
+}

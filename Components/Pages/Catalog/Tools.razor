@@ -1,0 +1,32 @@
+@page "/tools"
+
+@using Nooklet.Models.Catalogue
+@using Nooklet.Services
+@inject CatalogueService CatalogueServices
+
+@if (_tools is null)
+{
+    <p>Loading tools...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (ToolsModel item in _tools)
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.Variations?.ImageUrl"
+                Category="@item.Name"
+                ExtraInfo="@item.Name" />
+        }
+    </div>
+}
+
+@code {
+    private List<ToolsModel>? _tools;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tools = await CatalogueServices.GetToolsAsync();
+    }
+}

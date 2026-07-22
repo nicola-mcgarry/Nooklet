@@ -1,0 +1,32 @@
+@page "/furniture"
+
+@using Nooklet.Models.Catalogue
+@using Nooklet.Services
+@inject CatalogueService CatalogueServices
+
+@if (_furniture is null)
+{
+    <p>Loading furtniture...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (FurnitureModel item in _furniture)
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.ImageUrl"
+                Category="@item.Category"
+                ExtraInfo="@item.Category" />
+        }
+    </div>
+}
+
+@code {
+    private List<FurnitureModel>? _furniture;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _furniture = await CatalogueServices.GetFurnitureAsync();
+    }
+}

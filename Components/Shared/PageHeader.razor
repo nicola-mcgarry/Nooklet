@@ -1,0 +1,15 @@
+<section class="ACNH-page-header">
+    <h1>@Title</h1>
+
+    @if (!string.IsNullOrWhiteSpace(Subtitle)){
+        <p>@Subtitle</p>
+    }
+</section>
+
+@code{
+    [Parameter]
+    public string Title { get; set; }
+
+    [Parameter]
+    public string Subtitle{ get; set;}
+}

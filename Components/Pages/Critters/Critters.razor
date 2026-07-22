@@ -1,0 +1,51 @@
+@page "/critters"
+
+@rendermode InteractiveServer
+<PageHeader Title="Critters" Subtitle="Browse Fish, Bugs and Sea Creatures" />
+
+<div class="page-tabs">
+    <button class="@GetTabClass("bugs")" @onclick='() => SetTab("bugs")'>
+        Bugs
+    </button>
+
+    <button class="@GetTabClass("fish")" @onclick='() => SetTab("fish")'>
+        Fish
+    </button>
+
+    <button class="@GetTabClass("sea-creatures")" @onclick='() => SetTab("sea-creatures")'>
+        Sea Creatures
+    </button>
+</div>
+
+<section class="tab-content">
+    @switch (_activeTab)
+    {
+        case "bugs":
+            <BugsPage />
+            break;
+
+        case "fish":
+            <FishPage />
+            break;
+
+        case "sea-creatures":
+            <SeaCreaturePage />
+            break;
+    }
+</section>
+
+@code {
+    private string _activeTab = "bugs";
+
+    private void SetTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    private string GetTabClass(string tab)
+    {
+        return _activeTab == tab
+            ? "tab-button active"
+            : "tab-button";
+    }
+}

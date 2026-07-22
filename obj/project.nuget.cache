@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "IgOhDBSdmZM=",
+  "success": true,
+  "projectFilePath": "/Users/nicolamcgarry/Nooklet/Nooklet.csproj",
+  "expectedPackageFiles": [
+    "/Users/nicolamcgarry/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.10/microsoft.aspnetcore.app.internal.assets.10.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}

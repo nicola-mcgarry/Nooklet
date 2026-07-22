@@ -1,0 +1,37 @@
+@page "/recipes"
+@using Nooklet.Models.DIY
+@using Nooklet.Services
+@inject DIYService DIYServices
+@rendermode InteractiveServer
+
+@inject DIYService DIYServices
+
+@if (_recipes is null)
+{
+    <p>Loading recipes...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var recipe in _recipes)
+{
+    <Card
+    Name="@recipe.Name"
+    ImageUrl="@recipe.ImageUrl"
+    Category="@(recipe.Availability?.FirstOrDefault()?.From ?? "")"
+    ExtraInfo="@(recipe.Buy?
+    .FirstOrDefault(x => x.Price.HasValue)?
+    .Price?
+    .ToString() ?? "")" />
+}
+    </div>
+}
+
+@code {
+    private List<Recipe>? _recipes;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _recipes = await DIYServices.GetRecipesAsync();
+    }
+}

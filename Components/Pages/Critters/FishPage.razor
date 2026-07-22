@@ -1,0 +1,31 @@
+@page "/fish"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject CritterService CritterServices
+
+@if (_fish is null)
+{
+    <p>Loading fish...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var fish in _fish)
+        {
+            <Card
+                Name="@fish.Name"
+                ImageUrl="@fish.ImageUrl"
+                Category="@fish.Location"
+                ExtraInfo="@fish.ShadowSize" />
+        }
+    </div>
+}
+
+@code {
+    private List<Fish>? _fish;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _fish = await CritterServices.GetFishAsync();
+    }
+}

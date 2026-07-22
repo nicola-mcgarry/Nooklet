@@ -1,0 +1,35 @@
+@page "/misc-items"
+
+<PageHeader
+    Title="Miscellaneous Items"/>
+
+@using Nooklet.Models.Catalogue
+@using Nooklet.Services
+@inject CatalogueService CatalogueServices
+
+@if (_photos is null)
+{
+    <p>Loading photos...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (PhotosModel item in _photos )
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.Variations?.ImageUrl"
+                Category="@item.Category"
+                ExtraInfo="@item.Category" />
+        }
+    </div>
+}
+
+@code {
+    private List<PhotosModel>? _photos ;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _photos  = await CatalogueServices.GetPhotosAsync();
+    }
+}

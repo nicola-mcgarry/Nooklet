@@ -1,0 +1,87 @@
+ @page "/catalog"
+
+<PageHeader Title="Catalog" />
+@rendermode InteractiveServer
+
+@* <div style="margin-left: 23px">
+    <NavLink href="/clothing" class="nav-button">Clothing</NavLink>
+    <NavLink href="/furniture" class="nav-button">Furniture</NavLink>
+    <NavLink href="/interior-items" class="nav-button">Interior Items</NavLink>
+    <NavLink href="/misc-items" class="nav-button">Misc. Items</NavLink>
+    <NavLink href="/photos-and-posters" class="nav-button">Photos & Posters</NavLink>
+    <NavLink href="/tools" class="nav-button">Tools</NavLink>
+
+
+</div> *@
+
+
+<div class="page-tabs">
+    <button class="@GetTabClass("clothing")" @onclick='() => SetTab("clothing")'>
+        Clothing
+    </button>
+
+    <button class="@GetTabClass("furniture")" @onclick='() => SetTab("furniture")'>
+        Furniture
+    </button>
+
+    <button class="@GetTabClass("interior")" @onclick='() => SetTab("interior")'>
+        Interior Items
+    </button>
+
+    <button class="@GetTabClass("misc")" @onclick='() => SetTab("misc")'>
+        Misc. Items
+    </button>
+
+     <button class="@GetTabClass("photos_posters")" @onclick='() => SetTab("photos_posters")'>
+        Photos & Posters
+    </button>
+
+      <button class="@GetTabClass("tools")" @onclick='() => SetTab("tools")'>
+        Tools
+    </button>
+</div>
+
+<section class="tab-content">
+    @switch (_activeTab)
+    {
+        case "clothing":
+            <Clothing />
+            break;
+
+        case "furniture":
+            <Furniture />
+            break;
+
+        case "interior":
+            <InteriorItems />
+            break;
+
+             case "misc":
+            <MiscItems />
+            break;
+
+             case "photos_posters":
+            <PhotosPosters />
+            break;
+
+             case "tools":
+            <Tools />
+            break;
+    }
+</section>
+
+@code {
+    private string _activeTab = "clothing";
+
+    private void SetTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    private string GetTabClass(string tab)
+    {
+        return _activeTab == tab
+            ? "tab-button active"
+            : "tab-button";
+    }
+} 

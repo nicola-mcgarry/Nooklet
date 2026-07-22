@@ -1,0 +1,24 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    @foreach (var item in Items)
+    {
+        @if (!item.IsCurrentPage)
+        {
+            <NavLink href="@item.Href">
+                @item.Label
+            </NavLink>
+
+            <span class="breadcrumb-separator"> › </span>
+        }
+        else
+        {
+            <span aria-current="page">
+                @item.Label
+            </span>
+        }
+    }
+</nav>
+
+@code {
+    [Parameter]
+    public List<BreadcrumbItem> Items { get; set; } = [];
+}

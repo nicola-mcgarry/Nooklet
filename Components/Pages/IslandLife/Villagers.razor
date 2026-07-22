@@ -1,0 +1,31 @@
+@page "/villagers"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject IslandLifeService IslandLifeServices
+
+@if (_villagers is null)
+{
+    <p>Loading villagers...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var villager in _villagers)
+        {
+            <Card
+                Name="@villager.Name"
+                ImageUrl="@villager.ImageUrl"
+                Category="@villager.Species"
+                ExtraInfo="@villager.Personality" />
+        }
+    </div>
+}
+
+@code {
+    private List<Villager>? _villagers;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _villagers = await IslandLifeServices.GetVillagersAsync();
+    }
+}

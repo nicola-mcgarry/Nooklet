@@ -1,0 +1,36 @@
+@page "/diy"
+@rendermode InteractiveServer
+
+<PageHeader
+    Title="DIY"/>
+
+<div class="page-tabs">
+    <button class="@GetTabClass("recipes")" @onclick='() => SetTab("recipes")'>
+        Recipes
+    </button>
+</div>
+
+<section class="tab-content">
+    @switch (_activeTab)
+    {
+        case "recipes":
+            <RecipeItems />
+            break;
+    }
+</section>
+
+@code {
+    private string _activeTab = "recipes";
+
+    private void SetTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    private string GetTabClass(string tab)
+    {
+        return _activeTab == tab
+            ? "tab-button active"
+            : "tab-button";
+    }
+}
