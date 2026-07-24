@@ -18,11 +18,8 @@ else
     <Card
     Name="@recipe.Name"
     ImageUrl="@recipe.ImageUrl"
-    Category="@(recipe.Availability?.FirstOrDefault()?.From ?? "")"
-    ExtraInfo="@(recipe.Buy?
-    .FirstOrDefault(x => x.Price.HasValue)?
-    .Price?
-    .ToString() ?? "")" />
+    Category= GetRecipeCategory(@recipe.SerialId)
+    ExtraInfo=@recipe.SerialId.ToString() />
 }
     </div>
 }
@@ -33,5 +30,20 @@ else
     protected override async Task OnInitializedAsync()
     {
         _recipes = await DIYServices.GetRecipesAsync();
+    }
+
+    private static string GetRecipeCategory(int serialId)
+    {
+        return serialId switch
+        {
+                        >= 0 and <= 99 => "Seasonal",
+
+            >= 100 and <= 199 => "Tools",
+            >= 200 and <= 399 => "Houseware",
+            >= 400 and <= 499 => "Miscellaneous",
+            >= 500 and <= 599 => "Wall Mounted",
+            >= 600 and <= 699 => "Wallpaper Flooring",
+            _ => "Other"
+        };
     }
 }

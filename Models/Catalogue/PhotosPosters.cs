@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using System.Text.Json;
+using Nooklet.Models;
 
 
 namespace Nooklet.Models.Catalogue;
@@ -40,5 +41,9 @@ public class PhotosModel : ACNH
     public List<BuyPrice> Buy { get; set; } = [];
 
     [JsonPropertyName("variations")]
-    public ItemVariation? Variations { get; set; }
+    public List<ItemVariation> Variations { get; set; } = [];
+
+     [JsonIgnore]
+    public string Image_Url =>
+        Variations.FirstOrDefault()?.ImageUrl ?? "";
 }

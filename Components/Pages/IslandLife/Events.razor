@@ -1,4 +1,31 @@
 @page "/events"
+@using Nooklet.Models
+@using Nooklet.Services
+@inject IslandLifeService IslandLifeServices
 
-<PageHeader
-    Title="Events"/>
+@if (_events is null)
+{
+    <p>Loading events...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (EventsModel evemt in _events)
+        {
+            <Card
+                Name="@evemt.Name"
+                ImageUrl="@evemt.Date"
+                Category="@evemt.Type"
+                ExtraInfo="@evemt.Url" />
+        }
+    </div>
+}
+
+@code {
+    private List<EventsModel>? _events;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _events = await IslandLifeServices.GetAllEventsAsync();
+    }
+}

@@ -1,0 +1,82 @@
+@using Nooklet.Models
+@using Nooklet.Services
+
+@inject SearchService SearchService
+@inject NavigationManager Navigation
+
+@rendermode InteractiveServer
+
+<div class="search-wrapper">
+    <input type="search"
+           placeholder="Search Nooklet..."
+           @bind="SearchTerm"
+           @bind:event="oninput" />
+
+    @if (_results.Count > 0)
+    {
+        <div class="search-results">
+            @foreach (var result in _results)
+            {
+                <button type="button"
+                        class="search-result"
+                        @onclick="() => NavigateTo(result.Route)">
+                    <span>@result.Name</span>
+                    <small>@result.Category</small>
+                </button>
+            }
+
+            <button type="button"
+                    class="more-results"
+                    @onclick="GoToAllResults">
+                More results for “@_searchTerm”
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int ResultLimit { get; set; } = 5;
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Search Nooklet...";
+
+    private string _searchTerm = "";
+    private List<SearchItem> _results = [];
+
+    private string SearchTerm
+    {
+        get => _searchTerm;
+        set
+        {
+            _searchTerm = value;
+            _results = SearchService.Search(value, ResultLimit);
+        }
+    }
+
+    private void NavigateTo(string route)
+    {
+        ClearSearch();
+        Navigation.NavigateTo(route);
+    }
+
+    private void GoToAllResults()
+    {
+        if (string.IsNullOrWhiteSpace(_searchTerm))
+        {
+            return;
+        }
+
+        var searchTerm = Uri.EscapeDataString(_searchTerm);
+
+        ClearSearch();
+
+        Navigation.NavigateTo($"/search?q={searchTerm}");
+    }
+
+    private void ClearSearch()
+    {
+        _searchTerm = "";
+        _results = [];
+    }
+}

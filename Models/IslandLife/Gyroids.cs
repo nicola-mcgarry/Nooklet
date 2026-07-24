@@ -3,13 +3,10 @@ using Nooklet.Models.Catalogue;
 
 namespace Nooklet.Models.IslandLife;
 
-public class Gyroid : ACNH
+public class GyroidsModel : ACNH
 {
     [JsonPropertyName("hha_base")]
     public int HhaBase { get; set; }
-
-    [JsonPropertyName("sell")]
-    public int Sell { get; set; }
 
     [JsonPropertyName("customizable")]
     public bool Customizable { get; set; }
@@ -24,16 +21,16 @@ public class Gyroid : ACNH
     public string CustomBodyPart { get; set; } = "";
 
     [JsonPropertyName("cyrus_price")]
-    public int CyrusPrice { get; set; }
+    public double? CyrusPrice { get; set; }
 
     [JsonPropertyName("variation_total")]
-    public int VariationTotal { get; set; }
+    public double? VariationTotal { get; set; }
 
     [JsonPropertyName("grid_width")]
-    public int GridWidth { get; set; }
+    public double? GridWidth { get; set; }
 
     [JsonPropertyName("grid_length")]
-    public int GridLength { get; set; }
+    public double? GridLength { get; set; }
 
     [JsonPropertyName("sound")]
     public string Sound { get; set; } = "";
@@ -48,11 +45,11 @@ public class Gyroid : ACNH
     public string Notes { get; set; } = "";
 
     [JsonPropertyName("availability")]
-    public List<ItemAvailability> Availability { get; set; } = [];
+    public List<ItemAvailability>? Availability { get; set; }
 
     [JsonPropertyName("buy")]
     public List<BuyPrice> Buy { get; set; } = [];
 
     [JsonPropertyName("variations")]
-    public List<ItemVariation> Variations { get; set; } = [];
+    public List<ItemVariation>? Variations { get; set; } 
 }

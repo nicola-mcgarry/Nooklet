@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using Nooklet.Models;
+using Nooklet.Models.Museum;
 namespace Nooklet.Services;
 
 public class MuseumService

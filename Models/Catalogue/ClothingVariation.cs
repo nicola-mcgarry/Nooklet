@@ -1,11 +1,11 @@
 using System.Text.Json.Serialization;
 
-namespace Nooklet.Models;
+namespace Nooklet.Models.Catalogue;
 
 public class ClothingVariation
 {
     [JsonPropertyName("variation")]
-    public string Variation { get; set; } = "";
+    public string? Variation { get; set; }
 
     [JsonPropertyName("image_url")]
     public string ImageUrl { get; set; } = "";

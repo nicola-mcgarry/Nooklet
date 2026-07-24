@@ -1,36 +1,254 @@
 @page "/diy"
 @rendermode InteractiveServer
 
-<PageHeader
-    Title="DIY"/>
+@using Nooklet.Models
+@using Nooklet.Models.DIY
+@using Nooklet.Components
 
-<div class="page-tabs">
-    <button class="@GetTabClass("recipes")" @onclick='() => SetTab("recipes")'>
-        Recipes
-    </button>
-</div>
+@inject DIYService DIYServices
 
-<section class="tab-content">
-    @switch (_activeTab)
-    {
-        case "recipes":
-            <RecipeItems />
-            break;
-    }
-</section>
+<CategoryIntro Title="@GetPageTitle()" Description="@GetPageDescription()" ResultCount="@FilteredDIY.Count()"
+               Options="_categoryLinks" />
+
+@if (_isLoading)
+{
+    <p>Loading diy recipes...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var diy in FilteredDIY)
+        {
+            @* <Card Name="@diy.Name" ImageUrl="@diy.ImageUrl" Category="@(diy.Type == "ids"
+                          ? $"Other · ID {diy.SerialId}"
+                          : diy.Type)" /> *@
+            <Card Name="@diy.Name" ImageUrl="@diy.ImageUrl" Category="@diy.SerialId.ToString()"
+                  ExtraInfo="@string.Join(" · ", diy.Categories)" />
+
+           
+            @* <div>
+            <strong>@diy.Name</strong>
+            <p>Serial ID: @diy.SerialId</p>
+            <p>Category: @diy.Type</p>
+        </div> *@
+    
+        }
+    </div>
+}
 
 @code {
-    private string _activeTab = "recipes";
+    private bool _isLoading = true;
+    private string _selectedFilter = "all";
 
-    private void SetTab(string tab)
+    private List<DIYSearchItem> _diy = [];
+
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    protected override void OnParametersSet()
     {
-        _activeTab = tab;
+        _selectedFilter = string.IsNullOrWhiteSpace(Filter)
+            ? "all"
+            : Filter.ToLowerInvariant();
     }
 
-    private string GetTabClass(string tab)
+    @* private readonly List<FilterOption> _filterOptions =
+    [
+        new()
+        {
+            Label = "All",
+            Value = "all"
+        },
+        new()
+        {
+            Label = "Seasonal",
+            Value = "season"
+        },
+        new()
+        {
+            Label = "Tools",
+            Value = "tools"
+        },
+        new()
+        {
+            Label = "Houseware",
+            Value = "houseware"
+        },
+        new()
+        {
+            Label = "Miscellanous",
+            Value = "mis"
+        },
+        new()
+        {
+            Label = "Miscellanous",
+            Value = "misc"
+        },
+        new()
+        {
+            Label = "Walls & Floors",
+            Value = "walls-floors-rugs"
+        },
+         new()
+        {
+            Label = "Equipment",
+            Value = "equipment"
+        },
+         new()
+        {
+            Label = "Food & Drink",
+            Value = "food-drink"
+        },
+        new()
+        {
+            Label = "Other",
+            Value = "other"
+        },
+    ]; *@
+
+    private IEnumerable<DIYSearchItem> FilteredDIY =>
+       _selectedFilter switch
+       {
+           "ids" =>
+               _diy.OrderBy(x => x.SerialId)
+                   .ThenBy(x => x.Name),
+
+           "seasonal" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("seasonal")),
+
+           "tools" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("tools")),
+
+           "houseware" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("houseware")),
+
+           "misc" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("miscellaneous")),
+
+           "wall-mounted" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("wall-mounted")),
+
+           "wallpaper-flooring" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("wallpaper-flooring")),
+
+           "equipment" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("equipment")),
+
+           "food-drink" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("food-drink")),
+
+           "other" =>
+               _diy.Where(x =>
+                   x.Categories.Contains("other")),
+
+           _ =>
+               _diy.OrderBy(x => x.SerialId)
+                   .ThenBy(x => x.Name)
+       };
+
+    protected override async Task OnInitializedAsync()
     {
-        return _activeTab == tab
-            ? "tab-button active"
-            : "tab-button";
+        var recipesTask = DIYServices.GetRecipesAsync();
+        var categoriesTask = DIYServices.GetRecipeCategoriesAsync();
+
+        await Task.WhenAll(recipesTask, categoriesTask);
+
+        var recipes = await recipesTask;
+        var categoryTable = await categoriesTask;
+
+        var categoriesByRecipe = categoryTable
+            .GroupBy(x =>
+                $"{x.SerialId}|{x.Name.Trim().ToLowerInvariant()}")
+            .ToDictionary(
+                group => group.Key,
+                group => group.First().Categories);
+
+        _diy = recipes
+            .Select(recipe =>
+            {
+                var key =
+                    $"{recipe.SerialId}|{recipe.Name.Trim().ToLowerInvariant()}";
+
+                return new DIYSearchItem
+                {
+                    Name = recipe.Name,
+                    ImageUrl = recipe.ImageUrl,
+                    SerialId = recipe.SerialId,
+
+                    Categories = categoriesByRecipe.TryGetValue(
+                        key,
+                        out var categories)
+                            ? categories
+                            : ["uncategorised"]
+                };
+            })
+            .OrderBy(x => x.SerialId)
+            .ThenBy(x => x.Name)
+            .ToList();
+
+        _isLoading = false;
+    }
+    private string GetPageTitle()
+    {
+        return _selectedFilter switch
+        {
+            "seasonal" => "Seasonal DIY Recipes",
+            "tools" => "Tools",
+            "houseware" => "Houseware",
+            "misc" => "Miscellaneous",
+            "wall-mounted" => "Wall-Mounted Recipes",
+            "wallpaper-flooring" => "Walls & Floors",
+            "equipment" => "Equipment",
+            "food-drink" => "Food & Drink",
+            "other" => "Other Recipes",
+            "ids" => "DIY Recipe IDs",
+            _ => "DIY Recipes"
+        };
+    }
+
+    private readonly List<CategoryLink> _categoryLinks =
+ [
+
+    new() { Label = "View IDs", Route = "/diy?filter=ids" },
+    new() { Label = "All", Route = "/diy" },
+    new() { Label = "Seasonal", Route = "/diy?filter=seasonal" },
+    new() { Label = "Tools", Route = "/diy?filter=tools" },
+    new() { Label = "Houseware", Route = "/diy?filter=houseware" },
+    new() { Label = "Miscellaneous", Route = "/diy?filter=misc" },
+    new() { Label = "Wall Mounted", Route = "/diy?filter=wall-mounted" },
+    new() { Label = "Walls & Floors", Route = "/diy?filter=wallpaper-flooring" },
+    new() { Label = "Equipment", Route = "/diy?filter=equipment" },
+    new() { Label = "Food & Drink", Route = "/diy?filter=food-drink" },
+    new() { Label = "Other", Route = "/diy?filter=other" }
+
+ ];
+
+    private string GetPageDescription()
+    {
+        return _selectedFilter switch
+        {
+            "seasonal" =>
+                "Browse recipes connected to seasons and special events.",
+
+            "tools" =>
+                "Browse craftable tools and useful island equipment.",
+
+            "food-drink" =>
+                "Browse meals, desserts, smoothies and drinks.",
+
+            "equipment" =>
+                "Browse wearable and equipable DIY items.",
+
+            _ =>
+                "Browse every DIY recipe available across the island."
+        };
     }
 }

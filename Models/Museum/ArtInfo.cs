@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using Nooklet.Components.Pages.Museum;
 
-namespace Nooklet.Models;
+namespace Nooklet.Models.Museum;
 
 public class ArtworkInfo : ArtWork
 {

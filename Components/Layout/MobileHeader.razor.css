@@ -41,7 +41,7 @@
         width: 200px;
         height: auto;
         top: 50%;
-        left:50%;
+        left: 50%;
         object-fit: cover;
         transform: translate(-50%, -40%);
         position: absolute;
@@ -91,9 +91,9 @@
         top: 0;
         bottom: 0;
         left: 0;
-        z-index: 2000;
+        z-index: 2001;
 
-        width: min(86vw, 360px);
+        width: min(70vw, 360px);
         padding: 20px;
 
         overflow-y: auto;
@@ -110,7 +110,7 @@
 
     .drawer-logo {
         width: 200px;
-        height: auto; 
+        height: auto;
         transform: translateX(-20%);
     }
 
@@ -129,17 +129,13 @@
 
     .mobile-nav ::deep a {
         padding: 15px 8px;
-        border-bottom: 1px solid rgba(107, 74, 43, 0.15);
-
         color: #5f442d;
-        font-size: 1.1rem;
+        font-size: 1rem;
         font-weight: 700;
         text-decoration: none;
     }
 
     .mobile-nav ::deep a.active {
-        /* color: #45a94f; */
-        /* color: #4aaa50; */
         color: #8db329;
     }
 
@@ -163,6 +159,56 @@
         font: inherit;
         font-weight: 700;
         text-align: left;
+        cursor: pointer;
+    }
+
+    .mobile-submenu-panel {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: calc(min(52vw, 360px) - 35px);
+        width: min(48vw, 300px);
+        padding: 28px 24px;
+        overflow-y: auto;
+        background: #8dbd22;
+        color: white;
+        z-index: 2002;
+        box-shadow: none;
+    }
+
+    .mobile-submenu-nav {
+        display: flex;
+        flex-direction: column;
+          padding: 15px 8px;
+        color: #5f442d;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .mobile-nav-item.active {
+        background: #285d5c;
+        color: white;
+    }
+
+    .mobile-submenu-nav a {
+        display: block;
+        padding: 1rem 0;
+        color: white;
+        text-decoration: none;
+    }
+
+    .submenu-back {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border: 0;
+        background: transparent;
+        color: white;
+        font: inherit;
+        font-weight: 700;
+        padding: 0 0 1.5rem;
         cursor: pointer;
     }
 }

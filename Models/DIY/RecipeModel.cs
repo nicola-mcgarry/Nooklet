@@ -5,11 +5,8 @@ namespace Nooklet.Models.DIY;
 
 public class Recipe : ACNH
 {
-    [JsonPropertyName("url")]
-    public string Url { get; set; } = "";
-
-    [JsonPropertyName("serial_id")]
-    public int SerialId { get; set; }
+   [JsonPropertyName("serial_id")]
+public int SerialId { get; set; }
 
     [JsonPropertyName("buy")]
     public List<BuyPrice> Buy { get; set; } = [];

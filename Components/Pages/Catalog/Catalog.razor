@@ -1,87 +1,239 @@
- @page "/catalog"
-
-<PageHeader Title="Catalog" />
+@page "/catalog"
+@using Nooklet.Models.Catalogue
 @rendermode InteractiveServer
 
-@* <div style="margin-left: 23px">
-    <NavLink href="/clothing" class="nav-button">Clothing</NavLink>
-    <NavLink href="/furniture" class="nav-button">Furniture</NavLink>
-    <NavLink href="/interior-items" class="nav-button">Interior Items</NavLink>
-    <NavLink href="/misc-items" class="nav-button">Misc. Items</NavLink>
-    <NavLink href="/photos-and-posters" class="nav-button">Photos & Posters</NavLink>
-    <NavLink href="/tools" class="nav-button">Tools</NavLink>
+@inject CatalogueService CatalogueServices
 
+<CategoryIntro Title="@GetPageTitle()" Description="@GetPageDescription()" ResultCount="@FilteredCatalogue.Count()"
+               Options="_categoryLinks" />
 
-</div> *@
-
-
-<div class="page-tabs">
-    <button class="@GetTabClass("clothing")" @onclick='() => SetTab("clothing")'>
-        Clothing
-    </button>
-
-    <button class="@GetTabClass("furniture")" @onclick='() => SetTab("furniture")'>
-        Furniture
-    </button>
-
-    <button class="@GetTabClass("interior")" @onclick='() => SetTab("interior")'>
-        Interior Items
-    </button>
-
-    <button class="@GetTabClass("misc")" @onclick='() => SetTab("misc")'>
-        Misc. Items
-    </button>
-
-     <button class="@GetTabClass("photos_posters")" @onclick='() => SetTab("photos_posters")'>
-        Photos & Posters
-    </button>
-
-      <button class="@GetTabClass("tools")" @onclick='() => SetTab("tools")'>
-        Tools
-    </button>
-</div>
-
-<section class="tab-content">
-    @switch (_activeTab)
-    {
-        case "clothing":
-            <Clothing />
-            break;
-
-        case "furniture":
-            <Furniture />
-            break;
-
-        case "interior":
-            <InteriorItems />
-            break;
-
-             case "misc":
-            <MiscItems />
-            break;
-
-             case "photos_posters":
-            <PhotosPosters />
-            break;
-
-             case "tools":
-            <Tools />
-            break;
-    }
-</section>
+@if (_isLoading)
+{
+    <p>Loading catalogue...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var catalogue in FilteredCatalogue)
+        {
+            <Card Name="@catalogue.Name" ImageUrl="@catalogue.ImageUrl" Category="@catalogue.Type" />
+        }
+    </div>
+}
 
 @code {
-    private string _activeTab = "clothing";
+    private bool _isLoading = true;
 
-    private void SetTab(string tab)
+    private string _selectedFilter = "all";
+
+    private List<CatalogueSearchItem> _catalogue = [];
+
+    private readonly List<FilterOption> _filterOptions =
+    [
+        new()
+        {
+            Label = "All",
+            Value = "all"
+        },
+        new()
+        {
+            Label = "Clothing",
+            Value = "clothing"
+        },
+        new()
+        {
+            Label = "Furniture",
+            Value = "furniture"
+        },
+        new()
+        {
+            Label = "Interior",
+            Value = "interior-items"
+        },
+        new()
+        {
+            Label = "Misc",
+            Value = "misc-items"
+        },
+        new()
+        {
+            Label = "Photos",
+            Value = "photos"
+        },
+        new()
+        {
+            Label = "Tools",
+            Value = "tools"
+        },
+
+    ];
+
+    private IEnumerable<CatalogueSearchItem> FilteredCatalogue =>
+        _selectedFilter switch
+        {
+            "clothing" =>
+                _catalogue.Where(x => x.Type == "Clothing"),
+
+            "furniture" =>
+                _catalogue.Where(x => x.Type == "Furniture"),
+
+            "interior-items" =>
+            _catalogue.Where(x => x.Type == "Interior"),
+
+            "misc-items" =>
+            _catalogue.Where(x => x.Type == "Misc"),
+
+            "photos" =>
+                _catalogue.Where(x => x.Type == "Photos"),
+
+            "tools" =>
+                _catalogue.Where(x => x.Type == "Tools"),
+
+            _ => _catalogue
+        };
+
+    protected override async Task OnInitializedAsync()
     {
-        _activeTab = tab;
+        Task<List<ClothingModel>>? clothingTask = CatalogueServices.GetClothingAsync();
+        Task<List<FurnitureModel>>? futnitureTask = CatalogueServices.GetFurnitureAsync();
+        Task<List<InteriorModel>>? interiorTask = CatalogueServices.GetInteriorAsync();
+        Task<List<MiscModel>>? miscTask = CatalogueServices.GetMiscAsync();
+        Task<List<PhotosModel>>? photosTask = CatalogueServices.GetPhotosAsync();
+        Task<List<ToolsModel>>? toolsTask = CatalogueServices.GetToolsAsync();
+
+        await Task.WhenAll(
+            clothingTask,
+            futnitureTask,
+            interiorTask,
+            miscTask,
+            photosTask,
+            toolsTask);
+
+        _catalogue =
+        [
+            .. clothingTask.Result.Select(item =>
+                new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.Image_Url,
+                    Type = "Clothing",
+@* Location = item.Location, *@
+                    AvailableThisMonth = false
+
+            }),
+
+            .. futnitureTask.Result.Select(item =>
+                new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.Image_Url,
+                    Type = "Furniture",
+@* Location = item.Location, *@
+                    AvailableThisMonth = false
+                }),
+
+            .. interiorTask.Result.Select(item =>
+                new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.ImageUrl,
+                    Type = "Interior",
+@* Location = seaCreature.Location, *@
+                    AvailableThisMonth = false
+                }),
+
+            .. miscTask.Result.Select(item =>
+                    new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.ImageUrl,
+                    Type = "Misc",
+@* Location = item.Location, *@
+                    AvailableThisMonth = false
+                }),
+
+            .. photosTask.Result.Select(item =>
+                    new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.Image_Url,
+                    Type = "Photos",
+@* Location = seaCreature.Location, *@
+                    AvailableThisMonth = false
+                }),
+
+            .. toolsTask.Result.Select(item =>
+                    new CatalogueSearchItem
+                {
+                    Name = item.Name,
+                    ImageUrl = item.Image_Url,
+                    Type = "Tools",
+@* Location = seaCreature.Location, *@
+                    AvailableThisMonth = false
+                }),
+        ];
+
+        _catalogue = _catalogue
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        _isLoading = false;
     }
 
-    private string GetTabClass(string tab)
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    protected override void OnParametersSet()
+{
+    _selectedFilter = Filter switch
     {
-        return _activeTab == tab
-            ? "tab-button active"
-            : "tab-button";
+        "clothing" => "clothing",
+        "furniture" => "furniture",
+        "interior-items" => "interior-items",
+        "misc-items" => "misc-items",
+        "photos" => "photos",
+        "tools" => "tools",
+        _ => "all"
+    };
+}
+
+    private string GetPageTitle()
+    {
+        return _selectedFilter switch
+        {
+            "clothing" => "Clothing",
+            "furniture" => "Furniture",
+            "interior-items" => "Interior",
+            "misc-items" => "Miscellaneous",
+            "photos" => "Photos",
+            "tools" => "Tools",
+
+            _ => "Catalogue"
+        };
     }
-} 
+    private readonly List<CategoryLink> _categoryLinks =
+[
+    new() { Label = "All", Route = "/catalog" },
+    new() { Label = "Clothing", Route = "/catalog?filter=clothing" },
+    new() { Label = "Furniture", Route = "/catalog?filter=furniture" },
+    new() { Label = "Interior", Route = "/catalog?filter=interior-items" },
+    new() { Label = "Miscellaneous", Route = "/catalog?filter=misc-items" },
+    new() { Label = "Photos", Route = "/catalog?filter=photos" },
+    new() { Label = "Tools", Route = "/catalog?filter=tools" }
+
+];
+
+    private string GetPageDescription()
+    {
+        return _selectedFilter switch
+        {
+            "clothing" => "Browse every Clothing found across the island.",
+            "furniture" => "Browse every futniture found across the island.",
+            "interior-items" => "Browse every interior found across the island.",
+            "misc-items" => "Discover misc found in rivers, ponds and the sea.",
+            "photos" => "Explore the photos hiding beneath the waves.",
+            "tools" => "Explore the toools hiding beneath the waves.",
+            _ => "Browse Catalog, from around the shop."
+        };
+    }
+}

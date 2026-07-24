@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using System.Text.Json;
-
+using Nooklet.Models.Catalogue;
+using Nooklet.Models;
 
 namespace Nooklet.Models;
 
@@ -82,8 +83,12 @@ public class FurnitureModel : ACNH
     public List<ItemAvailability> Availability { get; set; } = [];
 
     [JsonPropertyName("variations")]
-    public List<FurnitureVariation> Variations { get; set; } = [];
+    public List<ItemVariation> Variations { get; set; } = [];
 
     [JsonPropertyName("notes")]
     public string Notes { get; set; } = "";
+
+    [JsonIgnore]
+    public string Image_Url =>
+       Variations.FirstOrDefault()?.ImageUrl ?? "";
 }

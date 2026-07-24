@@ -1,51 +1,178 @@
 @page "/critters"
-
 @rendermode InteractiveServer
-<PageHeader Title="Critters" Subtitle="Browse Fish, Bugs and Sea Creatures" />
 
-<div class="page-tabs">
-    <button class="@GetTabClass("bugs")" @onclick='() => SetTab("bugs")'>
-        Bugs
-    </button>
+@using Nooklet.Models
+@using Nooklet.Models.Critters
+@using Nooklet.Services
 
-    <button class="@GetTabClass("fish")" @onclick='() => SetTab("fish")'>
-        Fish
-    </button>
+@inject CritterService CritterServices
+<CategoryIntro Title="@GetPageTitle()" Description="@GetPageDescription()" ResultCount="@FilteredCritters.Count()"
+               Options="_categoryLinks"  />
 
-    <button class="@GetTabClass("sea-creatures")" @onclick='() => SetTab("sea-creatures")'>
-        Sea Creatures
-    </button>
-</div>
-
-<section class="tab-content">
-    @switch (_activeTab)
-    {
-        case "bugs":
-            <BugsPage />
-            break;
-
-        case "fish":
-            <FishPage />
-            break;
-
-        case "sea-creatures":
-            <SeaCreaturePage />
-            break;
-    }
-</section>
+@if (_isLoading)
+{
+    <p>Loading critters...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var critter in FilteredCritters)
+        {
+            <Card Name="@critter.Name" ImageUrl="@critter.ImageUrl" Category="@critter.Type" ExtraInfo="@critter.Location" />
+        }
+    </div>
+}
 
 @code {
-    private string _activeTab = "bugs";
+    private bool _isLoading = true;
+    private string _selectedFilter = "all";
 
-    private void SetTab(string tab)
+    private List<CritterSearchItem> _critters = [];
+
+    private readonly List<FilterOption> _filterOptions =
+    [
+        new()
+        {
+            Label = "All",
+            Value = "all"
+        },
+        new()
+        {
+            Label = "Available This Month",
+            Value = "this-month"
+        },
+        new()
+        {
+            Label = "Bugs",
+            Value = "bugs"
+        },
+        new()
+        {
+            Label = "Fish",
+            Value = "fish"
+        },
+        new()
+        {
+            Label = "Sea Creatures",
+            Value = "sea-creatures"
+        }
+    ];
+
+    private IEnumerable<CritterSearchItem> FilteredCritters =>
+        _selectedFilter switch
+        {
+            "this-month" =>
+                _critters.Where(x => x.AvailableThisMonth),
+
+            "bugs" =>
+                _critters.Where(x => x.Type == "Bug"),
+
+            "fish" =>
+                _critters.Where(x => x.Type == "Fish"),
+
+            "sea-creatures" =>
+                _critters.Where(x => x.Type == "Sea Creature"),
+
+            _ => _critters
+        };
+
+    protected override async Task OnInitializedAsync()
     {
-        _activeTab = tab;
+        Task<List<Bugs>>? bugsTask = CritterServices.GetBugsAsync();
+        Task<List<Fish>>? fishTask = CritterServices.GetFishAsync();
+        Task<List<SeaCreatures>>? seaCreaturesTask = CritterServices.GetSeaCreaturesAsync();
+
+        await Task.WhenAll(
+            bugsTask,
+            fishTask,
+            seaCreaturesTask);
+
+        _critters =
+        [
+            .. bugsTask.Result.Select(bug =>
+                new CritterSearchItem
+                {
+                    Name = bug.Name,
+                    ImageUrl = bug.ImageUrl,
+                    Type = "Bug",
+                    Location = bug.Location,
+                    AvailableThisMonth = false
+
+}),
+
+            .. fishTask.Result.Select(fish =>
+                new CritterSearchItem
+                {
+                    Name = fish.Name,
+                    ImageUrl = fish.ImageUrl,
+                    Type = "Fish",
+                    Location = fish.Location,
+                    AvailableThisMonth = false
+                }),
+
+            .. seaCreaturesTask.Result.Select(seaCreature =>
+                new CritterSearchItem
+                {
+                    Name = seaCreature.Name,
+                    ImageUrl = seaCreature.ImageUrl,
+                    Type = "Sea Creature",
+                    Location = seaCreature.Location,
+                    AvailableThisMonth = false
+                })
+        ];
+
+        _critters = _critters
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        _isLoading = false;
     }
 
-    private string GetTabClass(string tab)
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    protected override void OnParametersSet()
     {
-        return _activeTab == tab
-            ? "tab-button active"
-            : "tab-button";
+        _selectedFilter = Filter switch
+        {
+            "this-month" => "this-month",
+            "bugs" => "bugs",
+            "fish" => "fish",
+            "sea-creatures" => "sea-creatures",
+            _ => "all"
+        };
+    }
+
+    private string GetPageTitle()
+    {
+        return _selectedFilter switch
+        {
+            "bugs" => "Bugs",
+            "fish" => "Fish",
+            "sea-creatures" => "Sea Creatures",
+            "this-month" => "Available This Month",
+            _ => "Critters"
+        };
+    }
+
+    private readonly List<CategoryLink> _categoryLinks =
+[
+    new() { Label = "All", Route = "/critters" },
+    new() { Label = "This Month", Route = "/critters?filter=this-month" },
+    new() { Label = "Bugs", Route = "/critters?filter=bugs" },
+    new() { Label = "Fish", Route = "/critters?filter=fish" },
+    new() { Label = "Sea Creatures", Route = "/critters?filter=sea-creatures" }
+];
+
+    private string GetPageDescription()
+    {
+        return _selectedFilter switch
+        {
+            "bugs" => "Browse every bug found across the island.",
+            "fish" => "Discover fish found in rivers, ponds and the sea.",
+            "sea-creatures" => "Explore the creatures hiding beneath the waves.",
+            "this-month" => "See which critters are available to catch this month.",
+            _ => "Browse bugs, fish and sea creatures from around the island."
+        };
     }
 }

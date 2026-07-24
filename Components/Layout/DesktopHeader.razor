@@ -1,8 +1,5 @@
 @namespace Nooklet.Components.Layout
-@using Nooklet.Models
-@using Nooklet.Services
-@inject SearchService SearchService
-@inject NavigationManager Navigation
+
 @rendermode InteractiveServer
 
 <div class="desktop-header container-fluid">
@@ -10,29 +7,9 @@
         <a href="/" class="logo-link">
             <img src="/images/Nooklet-Logo.png" alt="ACNH Tracker" class="nooklet-logo" />
         </a>
-        @* <div class="search-bar">
-            <input type="search" placeholder="Search Nooklet.." @bind="SearchTerm" @bind:event="oninput" />
-        </div> *@
-        <div class="search-wrapper">
-            <input type="search" placeholder="Search Nooklet..." @bind="SearchTerm" @bind:event="oninput" />
 
-            @if (_results.Count > 0)
-            {
-                <div class="search-results">
-                    @foreach (var result in _results)
-                    {
-                        <button type="button" class="search-result" @onclick="() => NavigateTo(result.Route)">
-                            <span>@result.Name</span>
-                            <small>@result.Category</small>
-                        </button>
-                    }
-
-                    <button type="button" class="more-results" @onclick="GoToAllResults">
-                        More results for “@_searchTerm”
-                    </button>
-                </div>
-            }
-        </div>
+        <SiteSearch />
+        
         <a href="/" class="location-link">
             <i class="bi bi-geo-alt header-icon"></i>
         </a>
@@ -45,44 +22,138 @@
     </div>
 </div>
 <nav class="nav-header">
-    <NavLink href="/critters" class="nav-link">Critters</NavLink>
-    <NavLink href="/museum" class="nav-link">Museum</NavLink>
-    <NavLink href="/catalog" class="nav-link">Catalogue</NavLink>
-    <NavLink href="/diy" class="nav-link">DIY</NavLink>
-    <NavLink href="/island-life" class="nav-link">Island Life</NavLink>
+    <div class="nav-menu-item">
+        <NavLink href="/critters" class="nav-link">
+            Critters
+        </NavLink>
+
+        <div class="mega-menu">
+            <div class="mega-menu-content">
+                <h3>Critters</h3>
+
+                <NavLink href="/critters">
+                    All Critters
+                </NavLink>
+
+                <NavLink href="/critters?filter=this-month">
+                    This Month
+                </NavLink>
+
+                <NavLink href="/critters?filter=bugs">
+                    Bugs
+                </NavLink>
+
+                <NavLink href="/critters?filter=fish">
+                    Fish
+                </NavLink>
+
+                <NavLink href="/critters?filter=sea-creatures">
+                    Sea Creatures
+                </NavLink>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-menu-item">
+        <NavLink href="/museum" class="nav-link">
+            Museum
+        </NavLink>
+
+        <div class="mega-menu">
+            <div class="mega-menu-content">
+                <h3>Museum</h3>
+
+                <NavLink href="/museum">
+                    All Museum Items
+                </NavLink>
+
+                <NavLink href="/museum?filter=artwork">
+                    Artwork
+                </NavLink>
+
+                <NavLink href="/museum?filter=fossils">
+                    Fossils
+                </NavLink>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-menu-item">
+        <NavLink href="/catalog" class="nav-link">
+            Catalogue
+        </NavLink>
+
+        <div class="mega-menu">
+            <div class="mega-menu-content">
+                <h3>Catalogue</h3>
+
+                <NavLink href="/catalog">
+                    All Catalogue Items
+                </NavLink>
+
+                <NavLink href="/catalog?filter=clothing">
+                    Clothing
+                </NavLink>
+
+                <NavLink href="/catalog?filter=furniture">
+                    Furniture
+                </NavLink>
+
+                <NavLink href="/catalog?filter=interior">
+                    Interior
+                </NavLink>
+
+                <NavLink href="/catalog?filter=tools">
+                    Tools
+                </NavLink>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-menu-item">
+        <NavLink href="/diy" class="nav-link">
+            DIY
+        </NavLink>
+
+        <div class="mega-menu">
+            <div class="mega-menu-content">
+                <h3>DIY</h3>
+
+                <NavLink href="/diy">
+                    All DIY
+                </NavLink>
+
+                <NavLink href="/diy?filter=recipes">
+                    Recipes
+                </NavLink>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-menu-item">
+        <NavLink href="/island-life" class="nav-link">
+            Island Life
+        </NavLink>
+
+        <div class="mega-menu">
+            <div class="mega-menu-content">
+                <h3>Island Life</h3>
+
+                <NavLink href="/island-life">
+                    All Island Life
+                </NavLink>
+
+                <NavLink href="/island-life?filter=villagers">
+                    Villagers
+                </NavLink>
+            </div>
+        </div>
+    </div>
 </nav>
 
 @code {
     private string _searchTerm = "";
-    
+
     private List<SearchItem> _results = [];
 
-    private string SearchTerm
-    {
-        get => _searchTerm;
-        set
-        {
-            _searchTerm = value;
-            _results = SearchService.Search(value, 5);
-        }
-    }
-
-    private void NavigateTo(string route)
-    {
-        _searchTerm = "";
-        _results = [];
-
-        Navigation.NavigateTo(route);
-    }
-
-    private void GoToAllResults()
-    {
-        if (string.IsNullOrWhiteSpace(_searchTerm))
-        {
-            return;
-        }
-
-        Navigation.NavigateTo(
-            $"/search?q={Uri.EscapeDataString(_searchTerm)}");
-    }
 }

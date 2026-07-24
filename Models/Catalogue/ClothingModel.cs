@@ -1,17 +1,12 @@
 using System.Text.Json.Serialization;
+using Nooklet.Models;
 
 namespace Nooklet.Models.Catalogue;
 
 public class ClothingModel : ACNH
 {
-    [JsonPropertyName("url")]
-    public string Url { get; set; } = "";
-
     [JsonPropertyName("category")]
     public string Category { get; set; } = "";
-
-    [JsonPropertyName("sell")]
-    public int Sell { get; set; }
 
     [JsonPropertyName("variation_total")]
     public int VariationTotal { get; set; }
@@ -44,5 +39,9 @@ public class ClothingModel : ACNH
     public List<BuyPrice> Buy { get; set; } = [];
 
     [JsonPropertyName("variations")]
-    public List<ClothingVariation> Variations { get; set; } = [];
+    public List<ItemVariation> Variations { get; set; } = [];
+
+    [JsonIgnore]
+    public string Image_Url =>
+        Variations.FirstOrDefault()?.ImageUrl ?? "";
 }

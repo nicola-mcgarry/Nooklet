@@ -27,6 +27,10 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9BcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/nicolamcgarry/Nooklet/Components/Layout/MobileFooter.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTW9iaWxlRm9vdGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/nicolamcgarry/Nooklet/Components/Pages/Catalog/Catalog.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DYXRhbG9nL0NhdGFsb2cucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -123,9 +127,17 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvQnV0dG9uLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/nicolamcgarry/Nooklet/Components/Shared/FilterSearch.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvRmlsdGVyU2VhcmNoLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/nicolamcgarry/Nooklet/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9fSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/nicolamcgarry/Nooklet/Components/Layout/DesktopFooter.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvRGVza3RvcEZvb3Rlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-kj10w52l4z
 
 [/Users/nicolamcgarry/Nooklet/Components/Layout/DesktopHeader.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvRGVza3RvcEhlYWRlci5yYXpvcg==
@@ -147,6 +159,18 @@ build_metadata.AdditionalFiles.CssScope = b-b11riijded
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvQ2FyZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-7do0h8isgh
 
+[/Users/nicolamcgarry/Nooklet/Components/Shared/CategoryIntro.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvQ2F0ZWdvcnlJbnRyby5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-n39x8qb71m
+
+[/Users/nicolamcgarry/Nooklet/Components/Shared/ItemMoreDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvSXRlbU1vcmVEZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-wzrhg1h55t
+
 [/Users/nicolamcgarry/Nooklet/Components/Shared/PageHeader.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvUGFnZUhlYWRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-wtjt3vac5z
+
+[/Users/nicolamcgarry/Nooklet/Components/Shared/SiteSearch.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvU2l0ZVNlYXJjaC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-duci2ey1o5

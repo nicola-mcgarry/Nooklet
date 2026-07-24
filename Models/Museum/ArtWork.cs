@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Nooklet.Models;
+namespace Nooklet.Models.Museum;
 
 public class Art : ACNH
 {

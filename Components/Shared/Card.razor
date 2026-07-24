@@ -1,16 +1,14 @@
 @rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Routing
 
 <article class="catalogue-card">
     <div class="catalogue-card__image-wrap">
-        <img class="catalogue-card__image"
-             src="@ImageUrl"
-             alt="@Name" />
+        <img class="catalogue-card__image" src="@ImageUrl" alt="@Name" />
 
         @if (ShowFavourite)
         {
-            <button class="catalogue-card__favourite"
-                    type="button"
-                    aria-label="Favourite @Name"
+            <button class="catalogue-card__favourite" type="button" aria-label="Favourite @Name"
                     @onclick="OnFavouriteClick">
                 ♡
             </button>
@@ -18,7 +16,7 @@
     </div>
 
     <div class="catalogue-card__content">
-        <h3>@char.ToUpper(Name[0])@Name.Substring(1)</h3>
+        <h3>@FormatText(Name)</h3>
 
         @if (!string.IsNullOrWhiteSpace(Category))
         {
@@ -32,10 +30,16 @@
 
         @if (!string.IsNullOrWhiteSpace(Href))
         {
-            <NavLink class="catalogue-card__link"
-                     href="@Href">
+            <NavLink class="catalogue-card__link" href="@Href">
                 View details
             </NavLink>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Location))
+        {
+            <p class="catalogue-card__location">
+                @FormatText(Location)
+            </p>
         }
     </div>
 </article>
@@ -51,6 +55,9 @@
     public string? Category { get; set; }
 
     [Parameter]
+    public string? Location { get; set; }
+
+    [Parameter]
     public string? ExtraInfo { get; set; }
 
     [Parameter]
@@ -61,4 +68,19 @@
 
     [Parameter]
     public EventCallback OnFavouriteClick { get; set; }
+
+    private static string FormatText(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return "Unknown";
+        }
+
+        if (value.Length == 1)
+        {
+            return value.ToUpperInvariant();
+        }
+
+        return char.ToUpper(value[0]) + value[1..];
+    }
 }

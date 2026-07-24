@@ -1,4 +1,31 @@
 @page "/gyroids"
+@using Nooklet.Models.IslandLife
+@using Nooklet.Services
+@inject IslandLifeService IslandLifeServices
 
-<PageHeader
-    Title="Gyroids" />
+@if (_gyroids is null)
+{
+    <p>Loading gyroids...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (GyroidsModel item in _gyroids)
+        {
+            <Card
+                Name="@item.Name"
+                ImageUrl="@item.ImageUrl"
+                Category="@item.Name"
+                ExtraInfo="@item.Url" />
+        }
+    </div>
+}
+
+@code {
+    private List<GyroidsModel>? _gyroids;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _gyroids = await IslandLifeServices.GetAllGyroidsAsync();
+    }
+}

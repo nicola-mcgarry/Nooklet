@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nooklet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+149969fd1d67d442d38036eb2bdadea914f54eef")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nooklet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nooklet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

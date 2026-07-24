@@ -8,17 +8,20 @@ public class SearchService
     private readonly IslandLifeService _islandLifeService;
     private readonly MuseumService _museumService;
     private readonly DIYService _diyService;
+    private readonly CatalogueService _catalogueService;
 
     public SearchService(
         CritterService critterService,
         IslandLifeService islandLifeService,
         MuseumService museumService,
-        DIYService diyService)
+        DIYService diyService,
+        CatalogueService catalogueService)
     {
         _critterService = critterService;
         _islandLifeService = islandLifeService;
         _museumService = museumService;
         _diyService = diyService;
+        _catalogueService = catalogueService;
     }
 
     public async Task<List<SearchResultItem>> SearchItemsAsync(
@@ -37,6 +40,7 @@ public class SearchService
         var villagersTask = _islandLifeService.GetVillagersAsync();
         var artworkTask = _museumService.GetArtWorkAsync();
         var recipesTask = _diyService.GetRecipesAsync();
+        var photosTask = _catalogueService.GetPhotosAsync();
 
         await Task.WhenAll(
             fishTask,
@@ -44,7 +48,8 @@ public class SearchService
             seaCreaturesTask,
             villagersTask,
             artworkTask,
-            recipesTask);
+            recipesTask,
+            photosTask);
 
         var results = new List<SearchResultItem>();
 
@@ -56,7 +61,7 @@ public class SearchService
                     Name = x.Name,
                     ImageUrl = x.ImageUrl,
                     Category = "Fish",
-                    Route = "/critters?section=fish"
+                    Route = "/critters?filter=fish"
                 }));
 
         results.AddRange(
@@ -107,6 +112,20 @@ public class SearchService
                 }));
 
         results.AddRange(
+            photosTask.Result
+                .Where(x =>
+                    Matches(x.Name, term) ||
+                    Matches(x.Name, term) ||
+                    Matches(x.Category, term))
+                .Select(x => new SearchResultItem
+                {
+                    Name = x.Name,
+                    ImageUrl = x.Image_Url,
+                    Category = "Photos",
+                    Route = "/catalog?section=photos"
+                }));
+
+        results.AddRange(
             recipesTask.Result
                 .Where(x => Matches(x.Name, term))
                 .Select(x => new SearchResultItem
@@ -141,7 +160,7 @@ public class SearchService
     new()
     {
         Name = "Fish",
-        Route = "/critters?section=fish",
+        Route = "/critters?filter=fish",
         Category = "Critters",
         Keywords = ["fish", "fishing", "river", "sea", "ocean"]
     },
@@ -193,6 +212,13 @@ public class SearchService
         Route = "/island-life?section=villagers",
         Category = "Island Life",
         Keywords = ["villager", "villagers", "island life"]
+    },
+     new()
+    {
+        Name = "Photos",
+        Route = "/catalog?section=photos",
+        Category = "Catalog",
+        Keywords = ["photo", "catalogue", "photos"]
     }
 ];
 

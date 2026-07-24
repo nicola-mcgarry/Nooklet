@@ -1,15 +1,15 @@
 using System.Text.Json.Serialization;
 namespace Nooklet.Models;
 
-public class Events : ACNH
+public class EventsModel : ACNH
 {
     [JsonPropertyName("event")]
-    public string Event { get; set; } = "";
+    public string Name { get; set; } = "";
 
     [JsonPropertyName("type")]
-    public int Type { get; set; }
+    public string Type { get; set; }
 
     [JsonPropertyName("date")]
-    public DateOnly Date { get; set; }
+    public string? Date { get; set; }
 
 }

@@ -1,6 +1,7 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Nooklet.Models.Catalogue;
+namespace Nooklet.Models;
 
 public class ItemVariation
 {

@@ -1,52 +1,229 @@
 @page "/museum"
-
 @rendermode InteractiveServer
 
-<PageHeader Title="Museum" />
+@using Nooklet.Models.Museum
+@using Nooklet.Models.Critters
+@using Nooklet.Services
 
-@* <div style="margin-left: 23px">
-    <NavLink href="/fossils" class="nav-button">Fossils</NavLink>
-    <NavLink href="/art-work" class="nav-button">Art Work</NavLink>
-</div> *@
+@inject MuseumService MuseumService;
+@inject CritterService CritterService;
 
+@inject CritterService CritterServices
+<CategoryIntro Title="@GetPageTitle()" Description="@GetPageDescription()" ResultCount="@FilteredMuseum.Count()"
+               Options="_categoryLinks" />
 
-<div class="page-tabs">
-    <button class="@GetTabClass("fossils")"
-            @onclick='() => SetTab("fossils")'>
-        Fossils
-    </button>
-
-    <button class="@GetTabClass("art")"
-            @onclick='() => SetTab("art")'>
-        Art
-    </button>
-</div>
-
-<section class="tab-content">
-    @switch (_activeTab)
-    {
-        case "fossils":
-            <NH_Fossils />
-            break;
-
-        case "art":
-            <ArtWork />
-            break;
-    }
-</section>
+@if (_isLoading)
+{
+    <p>Loading museum...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var museum in FilteredMuseum)
+        {
+            <Card Name="@museum.Name" ImageUrl="@museum.ImageUrl" Category="@museum.Type" />
+        }
+    </div>
+}
 
 @code {
-    private string _activeTab = "fossils";
+    private bool _isLoading = true;
+    private string _selectedFilter = "all";
 
-    private void SetTab(string tab)
+    private List<MuseumSearchItem> _museum = [];
+
+    private readonly List<FilterOption> _filterOptions =
+    [
+        new()
+        {
+            Label = "All",
+            Value = "all"
+        },
+        new()
+        {
+            Label = "Available This Month",
+            Value = "this-month"
+        },
+        new()
+        {
+            Label = "Fossils",
+            Value = "fossils"
+        },
+        new()
+        {
+            Label = "Art Work",
+            Value = "art-work"
+        },
+        new()
+        {
+            Label = "Fish",
+            Value = "fish"
+        },
+        new()
+        {
+            Label = "Bugs",
+            Value = "bugs"
+        },
+        new()
+        {
+            Label = "Sea Creatures",
+            Value = "sea-creatures"
+        },
+    ];
+
+    private IEnumerable<MuseumSearchItem> FilteredMuseum =>
+        _selectedFilter switch
+        {
+            "this-month" =>
+                _museum.Where(x => x.AvailableThisMonth),
+
+            "fossils" =>
+                _museum.Where(x => x.Type == "Fossils"),
+
+            "art-work" =>
+                _museum.Where(x => x.Type == "Art"),
+
+            "fish" =>
+            _museum.Where(x => x.Type == "Fish"),
+
+            "bugs" =>
+            _museum.Where(x => x.Type == "Bug"),
+
+            "sea-creatures" =>
+            _museum.Where(x => x.Type == "Sea Creature"),
+
+            _ => _museum
+        };
+
+    protected override async Task OnInitializedAsync()
     {
-        _activeTab = tab;
+        Task<List<Art>>? artTask = MuseumService.GetArtWorkAsync();
+        Task<List<Fossils>>? fossilTask = MuseumService.GetFossilsAsync();
+        Task<List<Bugs>>? bugsTask = CritterService.GetBugsAsync();
+        Task<List<Fish>>? fishTask = CritterService.GetFishAsync();
+        Task<List<SeaCreatures>>? seaCreaturesTask = CritterService.GetSeaCreaturesAsync();
+
+
+        await Task.WhenAll(
+            artTask,
+            fossilTask,
+            bugsTask,
+            fishTask,
+            seaCreaturesTask);
+
+        _museum =
+        [
+            .. artTask.Result.Select(art =>
+                new MuseumSearchItem
+                {
+                    Name = art.Name,
+                    ImageUrl = art.RealInfo?.ImageUrl ?? "",
+                    Type = "Art",
+@* Location = art.Sell, *@
+                    AvailableThisMonth = false
+
+}),
+
+            .. fossilTask.Result.Select(fossils =>
+                new MuseumSearchItem
+                {
+                    Name = fossils.Name,
+                    ImageUrl = fossils.ImageUrl,
+                    Type = "Fossils",
+@* SeLocall = fossils.Sell, *@
+                    AvailableThisMonth = false
+                }),
+
+                  .. bugsTask.Result.Select(bug =>
+                new MuseumSearchItem
+                {
+                    Name = bug.Name,
+                    ImageUrl = bug.ImageUrl,
+                    Type = "Bug",
+@* Location = bug.Location, *@
+                    AvailableThisMonth = false
+
+}),
+
+            .. fishTask.Result.Select(fish =>
+                new MuseumSearchItem
+                {
+                    Name = fish.Name,
+                    ImageUrl = fish.ImageUrl,
+                    Type = "Fish",
+@* Location = fish.Location, *@
+                    AvailableThisMonth = false
+                }),
+
+            .. seaCreaturesTask.Result.Select(seaCreature =>
+                new MuseumSearchItem
+                {
+                    Name = seaCreature.Name,
+                    ImageUrl = seaCreature.ImageUrl,
+                    Type = "Sea Creature",
+@* Location = seaCreature.Location, *@
+                    AvailableThisMonth = false
+                })
+        ];
+
+        _museum = _museum
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        _isLoading = false;
     }
 
-    private string GetTabClass(string tab)
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    protected override void OnParametersSet()
     {
-        return _activeTab == tab
-            ? "tab-button active"
-            : "tab-button";
+        _selectedFilter = Filter switch
+        {
+            "this-month" => "this-month",
+            "fossils" => "fossils",
+            "art-work" => "art-work",
+            "bugs" => "bugs",
+            "fish" => "fish",
+            "sea-creatures" => "sea-creatures",
+            _ => "all"
+        };
     }
-} 
+
+    private string GetPageTitle()
+    {
+        return _selectedFilter switch
+        {
+            "fossils" => "Fossils",
+            "art-work" => "Art Work",
+            "bugs" => "Bugs",
+            "fish" => "Fish",
+            "sea-creatures" => "Sea Creatures",
+            "this-month" => "Available This Month",
+            _ => "Museum"
+        };
+    }
+
+    private readonly List<CategoryLink> _categoryLinks =
+[
+    new() { Label = "All", Route = "/museum" },
+    new() { Label = "Fossils", Route = "/museum?filter=fossils" },
+    new() { Label = "Art", Route = "/museum?filter=art-work" },
+    new() { Label = "Bugs", Route = "/museum?filter=bugs" },
+    new() { Label = "Fish", Route = "/museum?filter=fish" },
+    new() { Label = "Sea Creatures", Route = "/museum?filter=sea-creatures" }
+];
+
+    private string GetPageDescription()
+    {
+        return _selectedFilter switch
+        {
+            "fossils" => "Browse every Fossil found across the island.",
+            "art-work" => "Browse every Art Work found across the island.",
+            "bugs" => "Browse every bug found across the island.",
+            "fish" => "Discover fish found in rivers, ponds and the sea.",
+            "sea-creatures" => "Explore the creatures hiding beneath the waves.",
+            _ => "Browse bugs, fish and sea creatures from around the island."
+        };
+    }
+}

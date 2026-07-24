@@ -1,51 +1,179 @@
 @page "/island-life"
 @rendermode InteractiveServer
 
-<PageHeader Title="Island Life" Subtitle="Expolore Villagers, Events and Gyriods." />
+@using Nooklet.Models
+@using Nooklet.Models.IslandLife
+@using Nooklet.Services
 
-<div class="page-tabs">
-    <button class="@GetTabClass("villagers")" @onclick='() => SetTab("villagers")'>
-        Villagers
-    </button>
+@inject IslandLifeService IslandLifeServices
 
-    <button class="@GetTabClass("events")" @onclick='() => SetTab("events")'>
-        Events
-    </button>
+<CategoryIntro
+    Title="@GetPageTitle()"
+    Description="@GetPageDescription()"
+    ResultCount="@FilteredIslandLife.Count()"
+    Options="_categoryLinks" />
 
-    <button class="@GetTabClass("gyroids")" @onclick='() => SetTab("gyroids")'>
-        Gyroids
-    </button>
-</div>
-
-<section class="tab-content">
-    @switch (_activeTab)
-    {
-        case "villagers":
-            <Villagers />
-            break;
-
-        case "events":
-            <Events />
-            break;
-
-        case "gyroids":
-            <Gyroids />
-            break;
-    }
-</section>
+@if (_isLoading)
+{
+    <p>Loading island life...</p>
+}
+else
+{
+    <div class="catalogue-grid">
+        @foreach (var info in FilteredIslandLife)
+        {
+            <Card
+                Name="@info.Name"
+                ImageUrl="@info.ImageUrl"
+                Category="@info.Type"
+                ExtraInfo="@info.Location" 
+                />
+        }
+    </div>
+}
 
 @code {
-    private string _activeTab = "villagers";
+    private bool _isLoading = true;
+    private string _selectedFilter = "all";
 
-    private void SetTab(string tab)
+    private List<IslandLifeSearchItem> _islandLife = [];
+
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    private IEnumerable<IslandLifeSearchItem> FilteredIslandLife =>
+        _selectedFilter switch
+        {
+            "villagers" =>
+                _islandLife.Where(x => x.Type == "Villager"),
+
+            "events" =>
+                _islandLife.Where(x => x.Type == "Event"),
+
+            "gyroids" =>
+                _islandLife.Where(x => x.Type == "Gyroid"),
+
+            _ => _islandLife
+        };
+
+    protected override async Task OnInitializedAsync()
     {
-        _activeTab = tab;
+        var villagerTask =
+            IslandLifeServices.GetVillagersAsync();
+
+        var eventTask =
+            IslandLifeServices.GetAllEventsAsync();
+
+        var gyroidTask =
+            IslandLifeServices.GetAllGyroidsAsync();
+
+        await Task.WhenAll(
+            villagerTask,
+            eventTask,
+            gyroidTask);
+
+        var villagers = await villagerTask;
+        var events = await eventTask;
+        var gyroids = await gyroidTask;
+
+        _islandLife =
+        [
+            .. villagers.Select(villager =>
+                new IslandLifeSearchItem
+                {
+                    Name = villager.Name,
+                    ImageUrl = villager.ImageUrl,
+                    Type = "Villager",
+                    Location = ""
+                }),
+
+            .. events.Select(eventsModel =>
+                new IslandLifeSearchItem
+                {
+                    Name = eventsModel.Name,
+                    ImageUrl = eventsModel.ImageUrl,
+                    Type = "Event",
+                    Location = ""
+                }),
+
+            .. gyroids.Select(gyroid =>
+                new IslandLifeSearchItem
+                {
+                    Name = gyroid.Name,
+                    ImageUrl = gyroid.ImageUrl,
+                    Type = "Gyroid",
+                    Location = ""
+                })
+        ];
+
+        _islandLife = _islandLife
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        _isLoading = false;
     }
 
-    private string GetTabClass(string tab)
+    protected override void OnParametersSet()
     {
-        return _activeTab == tab
-            ? "tab-button active"
-            : "tab-button";
+        _selectedFilter = Filter?.ToLowerInvariant() switch
+        {
+            "villagers" => "villagers",
+            "events" => "events",
+            "gyroids" => "gyroids",
+            _ => "all"
+        };
     }
+
+    private string GetPageTitle()
+    {
+        return _selectedFilter switch
+        {
+            "villagers" => "Villagers",
+            "events" => "Events",
+            "gyroids" => "Gyroids",
+            _ => "Island Life"
+        };
+    }
+
+    private string GetPageDescription()
+    {
+        return _selectedFilter switch
+        {
+            "villagers" =>
+                "Meet the villagers who can call your island home.",
+
+            "events" =>
+                "Browse events and celebrations happening across the island.",
+
+            "gyroids" =>
+                "Discover the strange and musical gyroids found around the island.",
+
+            _ =>
+                "Explore villagers, events and gyroids from across island life."
+        };
+    }
+
+    private readonly List<CategoryLink> _categoryLinks =
+    [
+        new()
+        {
+            Label = "All",
+            Route = "/island-life"
+        },
+        new()
+        {
+            Label = "Villagers",
+            Route = "/island-life?filter=villagers"
+        },
+        new()
+        {
+            Label = "Events",
+            Route = "/island-life?filter=events"
+        },
+        new()
+        {
+            Label = "Gyroids",
+            Route = "/island-life?filter=gyroids"
+        }
+    ];
 }

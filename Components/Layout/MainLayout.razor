@@ -1,9 +1,13 @@
 ﻿@inherits LayoutComponentBase
 
 <div class="app">
-    <DesktopHeader />
-    <MobileHeader />
+    <div class="site-header">
+        <DesktopHeader />
+        <MobileHeader />
+    </div>
     <main class="main-content">
         @Body
     </main>
+    <DesktopFooter />
+    <MobileFooter />
 </div>

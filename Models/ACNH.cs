@@ -26,12 +26,11 @@ public class ACNH
     public int Sell { get; set; }
 
     [JsonPropertyName("catchphrases")]
-    public List<string> Catchphrase { get; set; }
+    public List<string>? Catchphrase { get; set; }
 
     [JsonPropertyName("north")]
     public HemisphereAvailability? North { get; set; }
 
     [JsonPropertyName("south")]
     public HemisphereAvailability? South { get; set; }
-
 }

@@ -1,4 +1,4 @@
-@page "/misc-items"
+@page "/photos"
 
 <PageHeader
     Title="Miscellaneous Items"/>
@@ -18,7 +18,7 @@ else
         {
             <Card
                 Name="@item.Name"
-                ImageUrl="@item.Variations?.ImageUrl"
+                ImageUrl="@item.Image_Url"
                 Category="@item.Category"
                 ExtraInfo="@item.Category" />
         }
@@ -26,7 +26,7 @@ else
 }
 
 @code {
-    private List<PhotosModel>? _photos ;
+    private List<PhotosModel>? _photos;
 
     protected override async Task OnInitializedAsync()
     {

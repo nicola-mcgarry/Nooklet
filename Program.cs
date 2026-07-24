@@ -1,6 +1,8 @@
 using Nooklet.Components;
 using Nooklet.Services;
 using Nooklet.Models;
+using System.Text.Json;
+using Nooklet.Models.DIY;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,6 +93,35 @@ builder.Services.AddHttpClient<MuseumService>(client =>
 builder.Services.AddScoped<SearchService>();
 
 var app = builder.Build();
+
+app.MapGet("/dev/export-recipe-categories",
+    async (DIYService diyService) =>
+    {
+        var recipes = await diyService.GetRecipesAsync();
+
+        var export = recipes
+            .Select(recipe => new RecipeCategoryMap
+            {
+                SerialId = recipe.SerialId,
+                Name = recipe.Name,
+                Categories = ["uncategorised"]
+            })
+            .OrderBy(recipe => recipe.SerialId)
+            .ThenBy(recipe => recipe.Name)
+            .ToList();
+
+        var json = JsonSerializer.Serialize(
+            export,
+            new JsonSerializerOptions
+            {
+                WriteIndented = true
+            });
+
+        return Results.File(
+            System.Text.Encoding.UTF8.GetBytes(json),
+            contentType: "application/json",
+            fileDownloadName: "recipe-categories.json");
+    });
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

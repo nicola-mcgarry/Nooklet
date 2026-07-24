@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Nooklet.Models;
+namespace Nooklet.Models.Museum;
 
 public class Fossils : ACNH
 {
@@ -12,9 +12,6 @@ public class Fossils : ACNH
 
     [JsonPropertyName("colors")]
     public List<string> Colors { get; set; } = [];
-
-    [JsonPropertyName("sell")]
-    public int Sell { get; set; }
 
     [JsonPropertyName("hha_case")]
     public int HaaBase { get; set; }

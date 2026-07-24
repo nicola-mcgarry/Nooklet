@@ -1,0 +1,233 @@
+@page "/catalog/item/{Name}"
+@using Nooklet.Models.Catalogue
+@rendermode InteractiveServer
+
+@inject CatalogueService CatalogueService
+@inject NavigationManager NavigationManager
+
+@if (_isLoading)
+{
+    <p class="item-loading">Loading item...</p>
+}
+else if (_item is null)
+{
+    <p class="item-error">Item not found.</p>
+}
+else
+{
+    <div class="catalog-item-page">
+        <section class="catalog-item-layout">
+
+            <div class="catalog-item-gallery">
+                <div class="catalog-main-image">
+                    <img src="@_selectedImageUrl"
+                         alt="@_item.Name" />
+                </div>
+
+                @if (_item.Variations.Count > 1)
+                {
+                    <div class="catalog-thumbnails">
+                        @foreach (var variation in _item.Variations)
+                        {
+                            <button type="button"
+                                    class="@GetThumbnailClass(variation)"
+                                    @onclick="() => SelectVariation(variation)">
+
+                                <img src="@variation.ImageUrl"
+                                     alt="@($"{_item.Name} - {variation.Variation}")" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="catalog-item-information">
+                <p class="catalog-item-category">
+                    @_item.Category
+                </p>
+
+                <h1>@_item.Name</h1>
+
+                @if (_selectedVariation is not null)
+                {
+                    <p class="catalog-item-variation">
+                        Colour: <strong>@_selectedVariation.Variation</strong>
+                    </p>
+                }
+
+                <div class="catalog-item-summary">
+                    <div class="catalog-summary-row">
+                        <span>Buy price</span>
+                        <strong>@GetBuyPrice()</strong>
+                    </div>
+
+                    <div class="catalog-summary-row">
+                        <span>Sell price</span>
+                        <strong>@_item.Sell Bells</strong>
+                    </div>
+
+                    <div class="catalog-summary-row">
+                        <span>Seasonality</span>
+                        <strong>@_item.Seasonality</strong>
+                    </div>
+
+                    <div class="catalog-summary-row">
+                        <span>Added</span>
+                        <strong>Version @_item.VersionAdded</strong>
+                    </div>
+                </div>
+
+                @if (_selectedVariation?.Colors.Count > 0)
+                {
+                    <div class="catalog-colours">
+                        <h2>Colours</h2>
+
+                        <div class="catalog-colour-list">
+                            @foreach (var colour in _selectedVariation.Colors)
+                            {
+                                <span>@colour</span>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="catalog-item-actions">
+                    <button type="button" class="primary-button">
+                        Add to Collection
+                    </button>
+
+                    <button type="button" class="secondary-button">
+                        Add to Wishlist
+                    </button>
+                </div>
+
+                <div class="catalog-item-accordions">
+
+                    <details>
+                        <summary>Item Details</summary>
+
+                        <div class="accordion-content">
+                            <p>
+                                <strong>Category:</strong>
+                                @_item.Category
+                            </p>
+
+                            <p>
+                                <strong>Can villagers wear it:</strong>
+                                @(_item.CanVillagerEquip ? "Yes" : "No")
+                            </p>
+
+                            <p>
+                                <strong>Unlocked:</strong>
+                                @(_item.Unlocked ? "Yes" : "No")
+                            </p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Availability</summary>
+
+                        <div class="accordion-content">
+                            @foreach (var availability in _item.Availability)
+                            {
+                                <p>
+                                    <strong>@availability.From</strong>
+
+                                    @if (!string.IsNullOrWhiteSpace(availability.Note))
+                                    {
+                                        <span> — @availability.Note</span>
+                                    }
+                                </p>
+                            }
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Styles and Themes</summary>
+
+                        <div class="accordion-content">
+                            <p>
+                                <strong>Styles:</strong>
+                                @string.Join(", ", _item.Styles)
+                            </p>
+
+                            <p>
+                                <strong>Label themes:</strong>
+                                @string.Join(", ", _item.LabelThemes)
+                            </p>
+                        </div>
+                    </details>
+
+                    @if (!string.IsNullOrWhiteSpace(_item.Notes))
+                    {
+                        <details>
+                            <summary>Notes</summary>
+
+                            <div class="accordion-content">
+                                <p>@_item.Notes</p>
+                            </div>
+                        </details>
+                    }
+
+                </div>
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    private bool _isLoading = true;
+
+    private ClothingModel? _item;
+
+    private ItemVariation? _selectedVariation;
+
+    private string _selectedImageUrl = "";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _isLoading = true;
+
+        var decodedName = Uri.UnescapeDataString(Name);
+
+        var clothing = await CatalogueService.GetClothingAsync();
+
+        _item = clothing.FirstOrDefault(item =>
+            string.Equals(
+                item.Name,
+                decodedName,
+                StringComparison.OrdinalIgnoreCase));
+
+        _selectedVariation = _item?.Variations.FirstOrDefault();
+
+        _selectedImageUrl =
+            _selectedVariation?.ImageUrl ?? "";
+
+        _isLoading = false;
+    }
+
+    private void SelectVariation(ItemVariation variation)
+    {
+        _selectedVariation = variation;
+        _selectedImageUrl = variation.ImageUrl;
+    }
+
+    private string GetThumbnailClass(ItemVariation variation)
+    {
+        return variation == _selectedVariation
+            ? "catalog-thumbnail active"
+            : "catalog-thumbnail";
+    }
+
+    private string GetBuyPrice()
+    {
+        var buyOption = _item?.Buy.FirstOrDefault();
+
+        return buyOption is null
+            ? "Not available"
+            : $"{buyOption.Price} {buyOption.Currency}";
+    }
+}

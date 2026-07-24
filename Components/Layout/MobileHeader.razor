@@ -5,94 +5,172 @@
 @rendermode InteractiveServer
 
 <header class="mobile-header">
-    <button class="menu-button"
-            type="button"
-            aria-label="Open navigation"
-            @onclick="OpenMenu">
+    <button class="menu-button" type="button" aria-label="Open navigation" @onclick="OpenMenu">
         ☰
     </button>
 
     <a href="/" class="mobile-logo-link">
-        <img class="mobile-logo"
-             src="/images/Nooklet-Logo.png"
-             alt="Animal Crossing Tracker" />
+        <img class="mobile-logo" src="/images/Nooklet-Logo.png" alt="Animal Crossing Tracker" />
     </a>
 </header>
 
+@* <div class="mobile-search">
+    <input type="search" placeholder="Search Nooklet.." />
+</div> *@
+
 <div class="mobile-search">
-    <input type="search"
-           placeholder="Search Nooklet.." />
+    <SiteSearch ResultLimit="3" />
 </div>
 
 @if (_menuOpen)
 {
-    <div class="mobile-overlay"
-         @onclick="CloseMenu">
+    <div class="mobile-overlay" @onclick="CloseMenu">
     </div>
 
     <aside class="mobile-drawer">
         <div class="drawer-header">
-            <img class="drawer-logo"
-                 src="/images/Nooklet-Logo.png"
-                 alt="Animal Crossing Tracker" />
+            <img class="drawer-logo" src="/images/Nooklet-Logo.png" alt="Animal Crossing Tracker" />
 
-            <button class="close-button"
-                    type="button"
-                    aria-label="Close navigation"
-                    @onclick="CloseMenu">
+            <button class="close-button" type="button" aria-label="Close navigation" @onclick="CloseMenu">
                 ×
             </button>
         </div>
 
         <nav class="mobile-nav">
-            <NavLink href="/"
-                     Match="NavLinkMatch.All"
-                     @onclick="CloseMenu">
-                Home
+            <NavLink href="/" Match="NavLinkMatch.All" @onclick="CloseMenu">
+                <span class="bi bi-home">Home</span>
             </NavLink>
 
-            <NavLink href="/critters"
-                     @onclick="CloseMenu">
-                Critters
+            <NavLink type="button" cclass="@($"mobile-nav-item {(_activeMenu == "critters" ? "active" : "")}")"
+                     @onclick='() => OpenSubmenu("critters")'>
+                <span>Critters</span>
+                <i class="bi bi-chevron-right"></i>
             </NavLink>
 
-            <NavLink href="/museum"
-                     @onclick="CloseMenu">
-                Museum
+            <NavLink type="button" class="@($"mobile-nav-item {(_activeMenu == "museum" ? "active" : "")}")"
+                     @onclick='() => OpenSubmenu("museum")'>
+                <span>Museum</span>
+                <i class="bi bi-chevron-right"></i>
             </NavLink>
 
-            <NavLink href="/catalog"
-                     @onclick="CloseMenu">
-                Catalog
+            <NavLink type="button" class="@($"mobile-nav-item {(_activeMenu == "catalog" ? "active" : "")}")"
+                     @onclick='() => OpenSubmenu("catalog")'>
+                <span>Catalogue</span>
+                <i class=" bi bi-chevron-right"></i>
             </NavLink>
 
-            <NavLink href="/diy"
-                     @onclick="CloseMenu">
-                DIY
+            <NavLink type="button" class="@($"mobile-nav-item {(_activeMenu == "diy" ? "active" : "")}")"
+                     @onclick='() => OpenSubmenu("diy")'>
+                <span>DIY</span>
+                <i class="bi bi-chevron-right"></i>
             </NavLink>
 
-            <NavLink href="/island-life"
-                     @onclick="CloseMenu">
-                Island Life
+            <NavLink type="button" class="@($"mobile-nav-item {(_activeMenu == "island-life" ? "active" : "")}")"
+                     @onclick='() => OpenSubmenu("island-life")'>
+                <span>Island Life</span>
+                <i class="bi bi-chevron-right"></i>
             </NavLink>
         </nav>
 
         <div class="drawer-divider"></div>
 
-        <button class="hemisphere-option"
-                type="button">
+        @* <button class="hemisphere-option" type="button">
             Northern Hemisphere
         </button>
 
-        <button class="hemisphere-option"
-                type="button">
+        <button class="hemisphere-option" type="button">
             Southern Hemisphere
-        </button>
+        </button> *@
     </aside>
+    @if (_activeMenu is not null)
+    {
+        <aside class="mobile-submenu-panel">
+            @if (_activeMenu == "critters")
+            {
+                <button class="submenu-back" type="button" @onclick="CloseSubmenu">
+                    <i class="bi bi-chevron-left"></i>
+                    Critters
+                </button>
+
+                <nav class="mobile-submenu-nav">
+                    <NavLink href="/critters" @onclick="CloseMenu">
+                        All Critters
+                    </NavLink>
+
+                    <NavLink href="/critters?filter=this-month" @onclick="CloseMenu">
+                        This Month
+                    </NavLink>
+
+                    <NavLink href="/critters?filter=bugs" @onclick="CloseMenu">
+                        Bugs
+                    </NavLink>
+
+                    <NavLink href="/critters?filter=fish" @onclick="CloseMenu">
+                        Fish
+                    </NavLink>
+
+                    <NavLink href="/critters?filter=sea-creatures" @onclick="CloseMenu">
+                        Sea Creatures
+                    </NavLink>
+                </nav>
+            }
+            else if (_activeMenu == "museum")
+            {
+                <button class="submenu-back" type="button" @onclick="CloseSubmenu">
+                    <i class="bi bi-chevron-left"></i>
+                    Museum
+                </button>
+
+                <nav class="mobile-submenu-nav">
+                    <NavLink href="/museum" @onclick="CloseMenu">
+                        All Museum Items
+                    </NavLink>
+
+                    <NavLink href="/museum?filter=artwork" @onclick="CloseMenu">
+                        Artwork
+                    </NavLink>
+
+                    <NavLink href="/museum?filter=fossils" @onclick="CloseMenu">
+                        Fossils
+                    </NavLink>
+                </nav>
+            }
+            else if (_activeMenu == "catalog")
+            {
+                <button class="submenu-back" type="button" @onclick="CloseSubmenu">
+                    <i class="bi bi-chevron-left"></i>
+                    Catalog
+                </button>
+
+                <nav class="mobile-submenu-nav">
+                    <NavLink href="/catalog" @onclick="CloseMenu">
+                        All Catalog Items
+                    </NavLink>
+
+                    <NavLink href="/catalog?filter=clothing" @onclick="CloseMenu">
+                        Clothing
+                    </NavLink>
+
+                    <NavLink href="/catalog?filter=furniture" @onclick="CloseMenu">
+                        Furniture
+                    </NavLink>
+
+                    <NavLink href="/catalog?filter=interior" @onclick="CloseMenu">
+                        Interior
+                    </NavLink>
+
+                    <NavLink href="/catalog?filter=tools" @onclick="CloseMenu">
+                        Tools
+                    </NavLink>
+                </nav>
+            }
+        </aside>
+    }
 }
 
 @code {
     private bool _menuOpen;
+    private string? _activeMenu;
 
     private void OpenMenu()
     {
@@ -102,5 +180,16 @@
     private void CloseMenu()
     {
         _menuOpen = false;
+        _activeMenu = null;
+    }
+
+    private void OpenSubmenu(string menu)
+    {
+        _activeMenu = menu;
+    }
+
+    private void CloseSubmenu()
+    {
+        _activeMenu = null;
     }
 }
