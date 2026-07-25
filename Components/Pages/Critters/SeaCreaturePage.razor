@@ -26,6 +26,6 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _sea = await CritterServices.GetSeaCreaturesAsync();
+        _sea = await CritterServices.GetAllSeaCreaturesAsync();
     }
 }

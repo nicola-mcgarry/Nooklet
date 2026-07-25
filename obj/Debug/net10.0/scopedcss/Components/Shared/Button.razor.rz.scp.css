@@ -1,0 +1,144 @@
+/* ---Nav Button Componant--- */
+.nav-button[b-t742q0vbe5] {
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 15px;
+    background: var(--grey-brown);
+    color: var(--light-orange);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.nav-button:hover[b-t742q0vbe5] {
+    opacity: 0.88;
+}
+
+.nav-button:disabled[b-t742q0vbe5] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-tabs[b-t742q0vbe5] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 15px 32px 0px;
+
+}
+
+/* --- Tab Button ---  */
+
+.tab-button[b-t742q0vbe5] {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    background: var(--grey-brown);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+
+}
+
+.tab-button:hover[b-t742q0vbe5] {
+    opacity: 0.88;
+}
+
+.tab-button.active[b-t742q0vbe5] {
+    background: var(--yellow-green);
+}
+
+.tab-content[b-t742q0vbe5] {
+    margin-top: 48px;
+}
+
+
+/* --- Hero Button --- */
+
+.button-icon[b-t742q0vbe5] {
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    object-fit: contain;
+}
+
+.button-text[b-t742q0vbe5] {
+    display: block;
+}
+
+.hemisphere-button[b-t742q0vbe5] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+
+    min-width: 250px;
+    min-height: 65px;
+    padding: 8px 15px;
+
+    border: 0;
+    border-radius: 22px;
+
+    color: #fffaf0;
+    /* font-size: 1.25rem; */
+    font-weight: 700;
+    /* line-height: 1.15; */
+
+    cursor: pointer;
+    box-shadow:
+        0 8px 0 #e7bc63,
+        0 12px 24px rgba(122, 86, 54, 0.2);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+} 
+
+.hemisphere-button[b-t742q0vbe5]::before {
+    flex-shrink: 0;
+    font-size: 1.55rem;
+}
+
+.hemisphere-button[b-t742q0vbe5]::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+
+    border: 2px dashed rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+
+    pointer-events: none;
+}
+
+.hemisphere-button.hemisphere-button--north[b-t742q0vbe5] {
+    background: linear-gradient(180deg,
+            #9BCB45 0%,
+            #88B825 100%);
+}
+
+.hemisphere-button.hemisphere-button--south[b-t742q0vbe5] {
+    background: linear-gradient(180deg,
+            #8BC7D2 0%,
+            #64AABD 100%);
+
+}
+
+.hemisphere-button:hover[b-t742q0vbe5] {
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 0 #E8BD5F,
+        0 12px 22px rgba(122, 86, 54, 0.18);
+}
+
+.hemisphere-button:active[b-t742q0vbe5] {
+    transform: translateY(4px);
+    box-shadow:
+        0 4px 0 #e7bc63,
+        0 8px 14px rgba(122, 86, 54, 0.18);
+}

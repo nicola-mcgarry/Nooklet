@@ -1,7 +1,6 @@
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
 @using Microsoft.JSInterop
-
 @using Nooklet.Models
 
 <div class="category-intro">
@@ -10,46 +9,56 @@
     <div class="category-heading-row">
         <h1>@Title</h1>
 
-        <div class="category-links">
-            @if (Options.Count > 6)
-            {
-                <div class="category-carousel-wrapper">
+        @if (ShowFilters)
+        {
+            <div class="category-links">
+                @if (Options.Count > 6)
+                {
+                    <div class="category-carousel-wrapper">
 
-                    <button type="button" class="category-carousel-button" aria-label="Previous categories"
-                            @onclick="() => ScrollCategories(-1)">
-                        ‹
-                    </button>
+                        <button type="button"
+                                class="category-carousel-button"
+                                aria-label="Previous categories"
+                                @onclick="() => ScrollCategories(-1)">
+                            ‹
+                        </button>
 
-                    <div class="category-links category-carousel" @ref="_categoryCarousel">
+                        <div class="category-links category-carousel"
+                             @ref="_categoryCarousel">
 
+                            @foreach (var option in Options)
+                            {
+                                <a href="@option.Route"
+                                   class="category-link">
+                                    @option.Label
+                                </a>
+                            }
+
+                        </div>
+
+                        <button type="button"
+                                class="category-carousel-button"
+                                aria-label="Next categories"
+                                @onclick="() => ScrollCategories(1)">
+                            ›
+                        </button>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="category-links">
                         @foreach (var option in Options)
                         {
-                            <a href="@option.Route" class="category-link">
+                            <a href="@option.Route"
+                               class="category-link">
                                 @option.Label
                             </a>
                         }
-
                     </div>
-
-                    <button type="button" class="category-carousel-button" aria-label="Next categories"
-                            @onclick="() => ScrollCategories(1)">
-                        ›
-                    </button>
-
-                </div>
-            }
-            else
-            {
-                <div class="category-links">
-                    @foreach (var option in Options)
-                    {
-                        <a href="@option.Route" class="category-link">
-                            @option.Label
-                        </a>
-                    }
-                </div>
-            }
-        </div>
+                }
+            </div>
+        }
     </div>
 
     @if (!string.IsNullOrWhiteSpace(Description))
@@ -59,21 +68,24 @@
         </p>
     }
 
-    <div class="category-toolbar">
-        <div class="category-actions">
-            <button type="button">
-                Sort
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
+    @if (ShowFilters)
+    {
+        <div class="category-toolbar">
+            <div class="category-actions">
+                <button type="button">
+                    Sort
+                    <i class="bi bi-arrow-down-up"></i>
+                </button>
 
-            <button type="button">
-                Filter
-                <i class="bi bi-sliders"></i>
-            </button>
+                <button type="button">
+                    Filter
+                    <i class="bi bi-sliders"></i>
+                </button>
+            </div>
+
+            <span>@ResultCount items found</span>
         </div>
-
-        <span>@ResultCount items found</span>
-    </div>
+    }
 </div>
 
 @code {
@@ -89,6 +101,9 @@
     [Parameter]
     public List<CategoryLink> Options { get; set; } = [];
 
+    [Parameter]
+    public bool ShowFilters { get; set; } = true;
+
     private ElementReference _categoryCarousel;
 
     private async Task ScrollCategories(int direction)
@@ -98,7 +113,7 @@
             _categoryCarousel,
             direction);
     }
-    
+
     @* [Parameter] *@
     @* public List<BreadcrumbItem> BreadcrumbItems { get; set; } = []; *@
 }

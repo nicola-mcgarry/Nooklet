@@ -1,0 +1,33 @@
+<a href="@Href" class="explore-card">
+
+    @if (!string.IsNullOrWhiteSpace(IconUrl))
+    {
+        <img src="@IconUrl"
+             alt=""
+             class="explore-card__icon" />
+    }
+
+    <div class="explore-card__overlay">
+        <h2>@Title</h2>
+
+        @if (!string.IsNullOrWhiteSpace(Description))
+        {
+            <p>@Description</p>
+        }
+    </div>
+
+</a>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public string Description { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Href { get; set; } = "";
+
+    [Parameter]
+    public string IconUrl { get; set; } = "";
+}

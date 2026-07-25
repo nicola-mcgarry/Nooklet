@@ -1,0 +1,122 @@
+@page "/critters/{Category}/{Name}"
+
+@inject CritterService CritterService
+
+<PageTitle>@DisplayName | Nooklet</PageTitle>
+
+@if (_isLoading)
+{
+    <p>Loading...</p>
+}
+else if (_item is null)
+{
+    <p>Sorry, this item could not be found.</p>
+}
+else
+{
+    <section class="item-details">
+        <div class="item-details__gallery">
+            <div class="item-details__main-image">
+                <img src="@_item.ImageUrl" alt="@_item.Name" />
+            </div>
+        </div>
+
+        <div class="item-details__content">
+            <p class="item-details__category">@FormatText(Category)</p>
+
+            <h1>@FormatText(_item.Name)</h1>
+
+            @if (!string.IsNullOrWhiteSpace(_item.Rarity))
+            {
+                <p class="item-details__description">
+                    @_item.Rarity
+                </p>
+            }
+
+            <div class="item-details__summary">
+                <div class="detail-info-row">
+                    <span class="detail-info-row__label">Location</span>
+                    <span class="detail-info-row__value">@_item.Location</span>
+                </div>
+
+                <div class="detail-info-row">
+                    <span class="detail-info-row__label">Sell price</span>
+                    <span class="detail-info-row__value">
+                        @_item.SellNook.ToString("N0") Bells
+                    </span>
+                </div>
+
+                <div class="detail-info-row">
+                    <span class="detail-info-row__label">Rarity</span>
+                    <span class="detail-info-row__value">@_item.Rarity</span>
+                </div>
+
+                <div class="detail-info-row">
+                    <span class="detail-info-row__label">Shadow size</span>
+                    <span class="detail-info-row__value">@_item.ShadowSize</span>
+                </div>
+            </div>
+
+            <details class="item-details__accordion">
+                <summary>Availability</summary>
+
+                <div class="item-details__accordion-content">
+                    <p>
+                        <strong>Northern Hemisphere:</strong>
+                        @_item.North.Months
+                    </p>
+
+                    <p>
+                        <strong>Southern Hemisphere:</strong>
+                        @_item.South.Months
+                    </p>
+                </div>
+            </details>
+
+            <details class="item-details__accordion">
+                <summary>More information</summary>
+
+                <div class="item-details__accordion-content">
+                    <p>@_item.Catchphrases</p>
+                </div>
+            </details>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter]
+    public string Category { get; set; } = "";
+
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    private Fish? _item;
+    private bool _isLoading = true;
+
+    private string DisplayName =>
+        Uri.UnescapeDataString(Name).Replace("-", " ");
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _isLoading = true;
+
+        _item = await CritterService.GetFishAsync(DisplayName);
+
+        _isLoading = false;
+    }
+
+    private static string FormatText(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return "Unknown";
+        }
+
+        return string.Join(
+            " ",
+            value.Split('-', StringSplitOptions.RemoveEmptyEntries)
+                .Select(word =>
+                    char.ToUpperInvariant(word[0]) + word[1..]));
+    }
+}

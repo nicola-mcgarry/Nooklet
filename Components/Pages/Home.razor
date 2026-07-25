@@ -1,3 +1,48 @@
 @page "/"
+@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
 
+<section class="home-hero">
+    <div class="home-hero__content">
+        <p class="home-hero__eyebrow">
+            Your island companion
+        </p>
 
+        <h1>
+            Welcome to<br />
+            Nooklet
+        </h1>
+
+        <div class="home-hero__accent"></div>
+
+        <p class="home-hero__description">
+            Your cosy companion for island life,
+            critters, collections and everything in between.
+        </p>
+
+        <div class="home-hero__actions">
+            <Button Text="Northern Hemisphere" CssClass="hemisphere-button hemisphere-button--north"
+                    IconUrl="/images/orange-leaf.png" OnClick="@(() => SelectHemisphere("northern"))" />
+
+            <Button Text="Southern Hemisphere" CssClass="hemisphere-button hemisphere-button--south"
+                    IconUrl="/images/orange-leaf.png" OnClick="@(() => SelectHemisphere("southern"))" />
+        </div>
+
+        <p class="home-hero__hint">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            You can change this later
+        </p>
+    </div>
+    <img class="home-hero__island" src="/images/nooklet-island.svg" alt="" />
+
+    <img class="home-hero__waves" src="/images/nooklet-deep-waves.svg" alt="" />
+
+</section>
+
+@code {
+    private void SelectHemisphere(string hemisphere)
+    {
+        NavigationManager.NavigateTo(
+            $"/explore?hemisphere={hemisphere}");
+    }
+}

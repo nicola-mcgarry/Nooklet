@@ -34,9 +34,9 @@ public class SearchService
 
         var term = searchTerm.Trim();
 
-        var fishTask = _critterService.GetFishAsync();
-        var bugsTask = _critterService.GetBugsAsync();
-        var seaCreaturesTask = _critterService.GetSeaCreaturesAsync();
+        var fishTask = _critterService.GetAllFishAsync();
+        var bugsTask = _critterService.GetAllBugsAsync();
+        var seaCreaturesTask = _critterService.GetAllSeaCreaturesAsync();
         var villagersTask = _islandLifeService.GetVillagersAsync();
         var artworkTask = _museumService.GetArtWorkAsync();
         var recipesTask = _diyService.GetRecipesAsync();
@@ -61,7 +61,7 @@ public class SearchService
                     Name = x.Name,
                     ImageUrl = x.ImageUrl,
                     Category = "Fish",
-                    Route = "/critters?filter=fish"
+                    Route = "/critters?filter=fish",
                 }));
 
         results.AddRange(

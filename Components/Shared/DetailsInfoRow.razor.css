@@ -1,0 +1,19 @@
+.detail-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: #f8f3eb;
+}
+
+.detail-info-row__label {
+    font-weight: 700;
+    color: #7a5636;
+}
+
+.detail-info-row__value {
+    text-align: right;
+    color: #4f4034;
+}

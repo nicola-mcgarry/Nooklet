@@ -5,9 +5,7 @@
 @inject SearchService SearchService
 @rendermode InteractiveServer
 
-<PageHeader
-    Title="Search Results"
-    Subtitle="@GetSubtitle()" />
+<CategoryIntro Title="Search Results" Description="@GetSubtitle()" ShowFilters="false" />
 
 @if (_isLoading)
 {
@@ -29,14 +27,9 @@ else
     <div class="catalogue-grid">
         @foreach (var result in _results)
         {
-            <a href="@result.Route"
-               class="search-result-link">
+            <a href="@result.Route" class="search-result-link">
 
-                <Card
-                    Name="@result.Name"
-                    ImageUrl="@result.ImageUrl"
-                    Category="@result.Category"
-                    ExtraInfo="" />
+                <Card Name="@result.Name" ImageUrl="@result.ImageUrl" Category="@result.Category" ExtraInfo="" />
             </a>
         }
     </div>

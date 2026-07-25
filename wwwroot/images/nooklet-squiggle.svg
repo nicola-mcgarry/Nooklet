@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 24"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">Nooklet green squiggle</title>
+  <path
+    d="M4 12
+       C12 4, 20 4, 28 12
+       S44 20, 52 12
+       S68 4, 76 12
+       S92 20, 100 12
+       S116 4, 124 12
+       S140 20, 148 12
+       S164 4, 172 12
+       S188 20, 196 12
+       S212 4, 220 12
+       S232 20, 236 12"
+    fill="none"
+    stroke="#88b825"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,173 @@
+.home-hero[b-oydn88kpj7] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 680px;
+    padding: clamp(6rem, 6vw, 6.5rem);
+    overflow: hidden;
+}
+
+.home-hero__content[b-oydn88kpj7] {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    width: min(760px, 100%);
+    height: auto;
+    margin-right: auto;
+    margin-top: -86px;
+    transform: translateY(-12px);
+
+}
+
+.home-hero__eyebrow[b-oydn88kpj7] {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.65rem 1.4rem;
+
+    border-radius: 999px;
+    background: #efc66b;
+
+    color: #7a5636;
+    font-weight: 800;
+}
+
+.home-hero__content h1[b-oydn88kpj7] {
+    max-width: 620px;
+    margin: 0;
+
+    color: #7a5636;
+    font-size: clamp(4rem, 5.5vw, 6.2rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+}
+
+.home-hero__accent[b-oydn88kpj7] {
+    width: 180px;
+    height: 24px;
+    margin: 1rem 0 -0.5rem;
+
+    background:
+        url("/images/nooklet-squiggle.svg") center / contain no-repeat;
+}
+
+.home-hero__description[b-oydn88kpj7] {
+    max-width: 620px;
+    /* margin: 1.5rem 0 1.5rem; */
+    margin: 1.25rem 0 1.35rem;
+
+    color: #5a4635;
+    font-size: 1.15rem;
+    line-height: 1.45;
+}
+
+.home-hero__actions[b-oydn88kpj7] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin: 0;
+}
+
+.home-hero__hint[b-oydn88kpj7] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    margin: 1rem 0 0;
+
+    color: rgba(90, 70, 53, 0.72);
+    font-size: 0.92rem;
+    font-style: normal;
+}
+
+.home-hero__hint i[b-oydn88kpj7] {
+    font-size: 0.9rem;
+    color: #88b825;
+}
+
+/* Waves sit across the bottom */
+.home-hero__waves[b-oydn88kpj7] {
+    position: absolute;
+    z-index: 1;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 230px;
+    margin-bottom: -5%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+/* Island sits in front of the waves */
+.home-hero__island[b-oydn88kpj7] {
+    position: absolute;
+    z-index: 2;
+
+    right: 3%;
+    bottom: 45px;
+
+    width: min(37vw, 521px);
+    height: auto;
+
+    transform: scale(1.22);
+    transform-origin: bottom center;
+    pointer-events: none;
+}
+
+@media (max-width: 650px) {
+    .home-hero[b-oydn88kpj7] {
+        min-height: unset;
+        padding: 2.5rem 1.25rem 4rem;
+        background-position: 67% center;
+    }
+
+    .home-hero__content h1[b-oydn88kpj7] {
+        font-size: 3.3rem;
+    }
+
+    .home-hero__description[b-oydn88kpj7] {
+        font-size: 1rem;
+    }
+
+    .home-hero__actions[b-oydn88kpj7] {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .home-hero__actions[b-oydn88kpj7] {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 800px) {
+    .home-hero[b-oydn88kpj7] {
+        min-height: 820px;
+        padding: 3rem 1.25rem;
+    }
+
+    .home-hero__content[b-oydn88kpj7] {
+        width: 100%;
+    }
+
+    .home-hero__waves[b-oydn88kpj7] {
+        height: 220px;
+    }
+
+    .home-hero__island[b-oydn88kpj7] {
+        right: 50%;
+        bottom: 40px;
+
+        width: min(72vw, 390px);
+
+        transform: translateX(50%);
+        opacity: 0.75;
+    }
+}

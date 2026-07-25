@@ -1,0 +1,45 @@
+@inject IslandLifeService IslandLifeService
+
+@if (_isLoading)
+{
+    return;
+}
+
+@if (_todaysEvent is not null)
+{
+    <a class="event-banner"
+       href="@_todaysEvent.Url"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="event-banner__label">
+            Happening today
+        </span>
+
+        <span class="event-banner__title">
+            @_todaysEvent.Name
+        </span>
+
+        <span class="event-banner__arrow" aria-hidden="true">
+            →
+        </span>
+    </a>
+}
+
+@code {
+    private EventsModel? _todaysEvent;
+    private bool _isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var events = await IslandLifeService.GetAllEventsAsync();
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        _todaysEvent = events.FirstOrDefault(eventItem =>
+            DateOnly.TryParse(eventItem.Date, out var eventDate) &&
+            eventDate == today);
+
+        _isLoading = false;
+    }
+}

@@ -7,7 +7,7 @@
 
 @inject CritterService CritterServices
 <CategoryIntro Title="@GetPageTitle()" Description="@GetPageDescription()" ResultCount="@FilteredCritters.Count()"
-               Options="_categoryLinks"  />
+               Options="_categoryLinks" />
 
 @if (_isLoading)
 {
@@ -18,7 +18,10 @@ else
     <div class="catalogue-grid">
         @foreach (var critter in FilteredCritters)
         {
-            <Card Name="@critter.Name" ImageUrl="@critter.ImageUrl" Category="@critter.Type" ExtraInfo="@critter.Location" />
+            <Card Name="@critter.Name" ImageUrl="@critter.ImageUrl" Category="@critter.Type" ExtraInfo="@critter.Location"
+                  Href="@GetCritterDetailsHref(critter)" />
+            @* <Card Name="@critter.Name" ImageUrl="@critter.ImageUrl" Category="@critter.Type" ExtraInfo="@critter.Location" />
+    *@
         }
     </div>
 }
@@ -78,9 +81,9 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        Task<List<Bugs>>? bugsTask = CritterServices.GetBugsAsync();
-        Task<List<Fish>>? fishTask = CritterServices.GetFishAsync();
-        Task<List<SeaCreatures>>? seaCreaturesTask = CritterServices.GetSeaCreaturesAsync();
+        Task<List<Bugs>>? bugsTask = CritterServices.GetAllBugsAsync();
+        Task<List<Fish>>? fishTask = CritterServices.GetAllFishAsync();
+        Task<List<SeaCreatures>>? seaCreaturesTask = CritterServices.GetAllSeaCreaturesAsync();
 
         await Task.WhenAll(
             bugsTask,
@@ -174,5 +177,24 @@ else
             "this-month" => "See which critters are available to catch this month.",
             _ => "Browse bugs, fish and sea creatures from around the island."
         };
+    }
+
+    private static string GetCritterDetailsHref(CritterSearchItem critter)
+    {
+        var category = critter.Type switch
+        {
+            "Bug" => "bugs",
+            "Fish" => "fish",
+            "Sea Creature" => "sea-creatures",
+            _ => "critters"
+        };
+
+        var name = Uri.EscapeDataString(
+            critter.Name
+                .Trim()
+                .ToLowerInvariant()
+                .Replace(" ", "-"));
+
+        return $"/critters/{category}/{name}";
     }
 }

@@ -1,7 +1,12 @@
-@page "/fish"
+@page "/critters/fish"
 @using Nooklet.Models
 @using Nooklet.Services
 @inject CritterService CritterServices
+
+<CategoryIntro
+    Title="Fish"
+    Description="@($"Fishesss")"
+    ShowFilters="false" />
 
 @if (_fish is null)
 {
@@ -26,6 +31,6 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _fish = await CritterServices.GetFishAsync();
+        _fish = await CritterServices.GetAllFishAsync();
     }
 }

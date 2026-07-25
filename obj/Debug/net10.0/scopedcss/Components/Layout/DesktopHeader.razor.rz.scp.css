@@ -13,7 +13,7 @@
     background-color: #e6e1d4;
     flex-wrap: nowrap;
     width: 100%;
-   /* padding: 0;
+    /* padding: 0;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -31,7 +31,7 @@
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    
+
 
 }
 
@@ -104,13 +104,31 @@
 .location-icon[b-1jxvag190v] {
     height: 35px;
     width: 35px;
-        justify-self: end;
+    justify-self: end;
 
 }
 
-.nooklet-logo[b-1jxvag190v]{
+.nooklet-logo[b-1jxvag190v] {
     justify-self: start;
-        width: 270px;
-        height: auto; 
-        transform: translate(-5%, 9%);
+    width: 270px;
+    height: auto;
+    transform: translate(-5%, 9%);
+}
+
+.event-day-banner[b-1jxvag190v] {
+    height: 40px;
+    width: 100%;
+    /* background-color: #8cc8d2; */
+}
+
+.event-day-banner h3[b-1jxvag190v] {
+    text-align: center;
+    margin: 0 0 1.5rem;
+    padding: 0.65rem 1.4rem;
+
+    border-radius: 999px;
+    background: #fdacb3;
+
+    color: #7a5636;
+    font-weight: 800;
 }

@@ -38,61 +38,7 @@ body {
     color: #776d61;
 }
 
-/* Nav Button Componant*/
-.nav-button {
-    border: 0;
-    border-radius: 5px;
-    padding: 10px 15px;
-    background: var(--grey-brown);
-    color: var(--light-orange);
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    margin-right: 5px;
-    margin-left: 5px;
-}
 
-.nav-button:hover {
-    opacity: 0.88;
-}
-
-.nav-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.page-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 15px 32px 0px;
-
-}
-
-.tab-button {
-    border: 0;
-    border-radius: 8px;
-    padding: 10px 15px;
-    background: var(--grey-brown);
-    color: #fff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
- 
-}
-
-.tab-button:hover {
-    opacity: 0.88;
-}
-
-.tab-button.active {
-    background: var(--yellow-green);
-}
-
-.tab-content {
-    margin-top: 48px;
-}
 
 /* icons */
 .header-icon {

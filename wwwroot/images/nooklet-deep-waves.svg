@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 500"
+     preserveAspectRatio="none"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">Deep aqua waves</title>
+  <path
+    d="M0 110
+       C50 70, 100 70, 150 110
+       S250 150, 300 110
+       S400 70, 450 110
+       S550 150, 600 110
+       S700 70, 750 110
+       S850 150, 900 110
+       S1000 70, 1050 110
+       S1150 150, 1200 110
+       S1300 70, 1350 110
+       S1450 150, 1500 110
+       S1570 75, 1600 100
+       L1600 500
+       L0 500
+       Z"
+    fill="#8cc8d2"/>
+</svg>

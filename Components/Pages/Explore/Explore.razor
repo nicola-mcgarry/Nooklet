@@ -1,0 +1,35 @@
+@page "/explore";
+
+<CategoryIntro
+    Title="Explore your island"
+    Description="@($"Discover everything available in the {SelectedHemisphere} hemisphere.")"
+    ShowFilters="false" />
+
+<div class="explore-grid">
+    <ExploreCard Title="Fish" Description="Browse fish found in rivers, ponds and the sea."
+                 IconUrl="/images/donated.png" Href="@BuildHref("/critters/fish")" />
+
+    <ExploreCard Title="Bugs" Description="Discover insects available around your island." IconUrl="/images/donated.png"
+                 Href="@BuildHref("/critters/bugs")" />
+
+    <ExploreCard Title="Bugs" Description="Discover insects available around your island." IconUrl="/images/donated.png"
+                 Href="@BuildHref("/critters/bugs")" />
+
+    <ExploreCard Title="Bugs" Description="Discover insects available around your island." IconUrl="/images/donated.png"
+                 Href="@BuildHref("/critters/bugs")" />
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "hemisphere")]
+    public string? Hemisphere { get; set; }
+
+    private string SelectedHemisphere =>
+        Hemisphere?.ToLowerInvariant() == "southern"
+            ? "southern"
+            : "northern";
+
+    private string BuildHref(string path)
+    {
+        return $"{path}?hemisphere={SelectedHemisphere}";
+    }
+}

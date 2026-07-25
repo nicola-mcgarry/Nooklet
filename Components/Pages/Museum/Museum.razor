@@ -99,9 +99,9 @@ else
     {
         Task<List<Art>>? artTask = MuseumService.GetArtWorkAsync();
         Task<List<Fossils>>? fossilTask = MuseumService.GetFossilsAsync();
-        Task<List<Bugs>>? bugsTask = CritterService.GetBugsAsync();
-        Task<List<Fish>>? fishTask = CritterService.GetFishAsync();
-        Task<List<SeaCreatures>>? seaCreaturesTask = CritterService.GetSeaCreaturesAsync();
+        Task<List<Bugs>>? bugsTask = CritterService.GetAllBugsAsync();
+        Task<List<Fish>>? fishTask = CritterService.GetAllFishAsync();
+        Task<List<SeaCreatures>>? seaCreaturesTask = CritterService.GetAllSeaCreaturesAsync();
 
 
         await Task.WhenAll(

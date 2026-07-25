@@ -1,0 +1,17 @@
+<div class="detail-info-row">
+    <span class="detail-info-row__label">@Label</span>
+    <span class="detail-info-row__value">@DisplayValue</span>
+</div>
+
+@code {
+    [Parameter]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    private string DisplayValue =>
+        string.IsNullOrWhiteSpace(Value)
+            ? "Unknown"
+            : Value;
+}
